@@ -12,6 +12,26 @@
     headers.forEach((header, index) => {
       const navigation = header.querySelector('.hubx-nav-links');
       if (!navigation) return;
+
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      navigation.querySelectorAll('a').forEach((link) => {
+        const destination = new URL(link.href, window.location.href);
+        if (destination.pathname.split('/').pop() === currentPage && !destination.hash) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        }
+      });
+
+      const normalizeLink = (link, label) => {
+        link.textContent = label;
+      };
+      navigation.querySelectorAll('a').forEach((link) => {
+        const text = link.textContent.trim().toLowerCase();
+        if (text === 'rfqs' || text === 'rfq board') normalizeLink(link, 'Requests');
+        if (text === 'explore') normalizeLink(link, 'Discover');
+        if (text === 'sourcing hub') normalizeLink(link, 'Trade workspace');
+        if (text === 'companies') normalizeLink(link, 'Network');
+      });
       const actions = header.querySelector('.hubx-nav-actions');
       if (actions && !actions.querySelector('a[href="account.html"]')) {
         const accountLink = document.createElement('a');

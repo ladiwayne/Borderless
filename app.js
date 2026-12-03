@@ -667,8 +667,8 @@ function renderMarketInsights(insights, contentEl) {
   `).join('');
 
   const sourceBadge = insights.source === 'gemini_ai'
-    ? '<span class="insight-ai-pill"><span class="ai-sparkle">✦</span> Gemini 3.8 Flash</span>'
-    : '<span class="insight-ai-pill"><span class="ai-sparkle">✦</span> Market Data Intelligence</span>';
+    ? '<span class="insight-ai-pill">Market analysis</span>'
+    : '<span class="insight-ai-pill">Market data</span>';
 
   contentEl.innerHTML = `
     <div class="insight-executive-banner">

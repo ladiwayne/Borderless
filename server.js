@@ -177,10 +177,50 @@ const researchRequests = [];
 const researchIntroductions = [];
 const users = [];
 
+const tradeStages = [
+  'request_verified', 'suppliers_matched', 'quotes_received', 'quote_accepted',
+  'quality_passed', 'shipment_booked', 'in_transit', 'delivered'
+];
+const tradeRequests = [];
+const tradeQuotes = [];
+const trades = [];
+const partners = [];
+const serviceRequests = [];
+const tradeEvents = [];
+
+function appendTradeEvent(trade, type, actor, detail, data = {}) {
+  const event = {
+    id: `e${crypto.randomUUID()}`,
+    tradeId: trade.id,
+    type,
+    actor,
+    detail,
+    data,
+    createdAt: new Date().toISOString(),
+  };
+  tradeEvents.push(event);
+  trade.timeline.push(event);
+  persistData();
+  return event;
+}
+
 function persistData() {
   fs.mkdirSync(DATA_DIRECTORY, { recursive: true });
   const temporaryFile = `${DATA_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(temporaryFile, JSON.stringify({ users, researchRequests, researchIntroductions }, null, 2));
+  fs.writeFileSync(temporaryFile, JSON.stringify({
+    users, researchRequests, researchIntroductions, tradeRequests, tradeQuotes, trades, partners,
+    serviceRequests, tradeEvents
+  }, null, 2));
+  fs.renameSync(temporaryFile, DATA_FILE);
+}
+
+function persistData() {
+  fs.mkdirSync(DATA_DIRECTORY, { recursive: true });
+  const temporaryFile = `${DATA_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(temporaryFile, JSON.stringify({
+    users, researchRequests, researchIntroductions, tradeRequests, tradeQuotes, trades, partners,
+    serviceRequests, tradeEvents
+  }, null, 2));
   fs.renameSync(temporaryFile, DATA_FILE);
 }
 
@@ -190,6 +230,12 @@ function loadPersistentData() {
   if (Array.isArray(stored.users)) users.push(...stored.users);
   if (Array.isArray(stored.researchRequests)) researchRequests.push(...stored.researchRequests);
   if (Array.isArray(stored.researchIntroductions)) researchIntroductions.push(...stored.researchIntroductions);
+  if (Array.isArray(stored.tradeRequests)) tradeRequests.push(...stored.tradeRequests);
+  if (Array.isArray(stored.tradeQuotes)) tradeQuotes.push(...stored.tradeQuotes);
+  if (Array.isArray(stored.trades)) trades.push(...stored.trades);
+  if (Array.isArray(stored.partners)) partners.push(...stored.partners);
+  if (Array.isArray(stored.serviceRequests)) serviceRequests.push(...stored.serviceRequests);
+  if (Array.isArray(stored.tradeEvents)) tradeEvents.push(...stored.tradeEvents);
 }
 
 function createPasswordHash(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -855,6 +901,137 @@ app.post('/api/businesses/:id/verification', (req, res) => {
   res.json({ item: business, message: 'Verification submitted for review.' });
 });
 
+app.post('/api/v1/requests', (req, res) => {
+  const p = req.body || {};
+  if (!p.product || !p.volume || !p.destination) return res.status(400).json({ error: 'Product, volume, and destination are required.' });
+  const request = {
+    id: `rq_${crypto.randomUUID()}`, buyerCompanyId: p.buyerCompanyId || 'b2', product: String(p.product), grade: String(p.grade || ''),
+    specification: String(p.specification || ''), volume: Number(p.volume), packaging: String(p.packaging || ''),
+    destination: String(p.destination), incoterm: String(p.incoterm || 'FOB'), targetPrice: Number(p.targetPrice || 0),
+    currency: String(p.currency || 'USD'), deliveryWindow: String(p.deliveryWindow || ''), status: 'under_review',
+    matchedSupplierIds: [], createdAt: new Date().toISOString(), events: []
+  };
+  tradeRequests.unshift(request);
+  persistData();
+  res.status(201).json({ item: request });
+});
+
+app.get('/api/v1/requests', (_req, res) => {
+  res.json({ items: tradeRequests, stages: tradeStages });
+});
+
+app.post('/api/v1/requests/:id/match', (req, res) => {
+  const request = tradeRequests.find((item) => item.id === req.params.id);
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+  const supplierIds = Array.isArray(req.body?.supplierIds) ? req.body.supplierIds.slice(0, 5) : [];
+  if (!supplierIds.length) return res.status(400).json({ error: 'Select 3 to 5 suppliers to match.' });
+  request.matchedSupplierIds = supplierIds;
+  request.matchReason = String(req.body?.reason || 'Manual supplier match');
+  request.status = 'live';
+  persistData();
+  res.json({ item: request });
+});
+
+app.post('/api/v1/requests/:id/quotes', (req, res) => {
+  const request = tradeRequests.find((item) => item.id === req.params.id);
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+  const p = req.body || {};
+  if (!p.supplierCompanyId || !p.pricePerTonne) return res.status(400).json({ error: 'Supplier and price per tonne are required.' });
+  const quote = {
+    id: `q_${crypto.randomUUID()}`, requestId: request.id, supplierCompanyId: String(p.supplierCompanyId),
+    pricePerTonne: Number(p.pricePerTonne), currency: String(p.currency || 'USD'), volume: Number(p.volume || request.volume),
+    incoterm: String(p.incoterm || request.incoterm), readyDate: String(p.readyDate || ''), validUntil: String(p.validUntil || ''),
+    notes: String(p.notes || ''), status: 'submitted', createdAt: new Date().toISOString()
+  };
+  tradeQuotes.push(quote);
+  request.status = 'quotes_in';
+  persistData();
+  res.status(201).json({ item: quote });
+});
+
+app.get('/api/v1/requests/:id/quotes', (req, res) => {
+  const quotes = tradeQuotes.filter((quote) => quote.requestId === req.params.id).map((quote) => ({
+    ...quote,
+    supplier: businesses.find((business) => business.id === quote.supplierCompanyId)
+  }));
+  res.json({ items: quotes });
+});
+
+app.post('/api/v1/quotes/:id/accept', (req, res) => {
+  const quote = tradeQuotes.find((item) => item.id === req.params.id);
+  if (!quote) return res.status(404).json({ error: 'Quote not found.' });
+  const request = tradeRequests.find((item) => item.id === quote.requestId);
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+  quote.status = 'accepted';
+  tradeQuotes.filter((item) => item.requestId === request.id && item.id !== quote.id).forEach((item) => item.status = 'not_selected');
+  request.status = 'accepted';
+  const trade = {
+    id: `t_${crypto.randomUUID()}`, acceptedQuoteId: quote.id, requestId: request.id,
+    buyerCompanyId: request.buyerCompanyId, supplierCompanyId: quote.supplierCompanyId,
+    stage: 'quote_accepted', stageIndex: 3, paymentTerms: String(req.body?.paymentTerms || ''), inspectionResult: null,
+    logisticsDetails: null, documents: [], timeline: [], status: 'active', createdAt: new Date().toISOString()
+  };
+  trades.push(trade);
+  appendTradeEvent(trade, 'quote_accepted', 'Buyer', `Quote ${quote.id} was accepted`, { quoteId: quote.id });
+  res.status(201).json({ item: trade });
+});
+
+app.get('/api/v1/trades', (_req, res) => {
+  res.json({ items: trades.map((trade) => ({
+    ...trade,
+    request: tradeRequests.find((request) => request.id === trade.requestId),
+    quote: tradeQuotes.find((quote) => quote.id === trade.acceptedQuoteId),
+    buyer: businesses.find((business) => business.id === trade.buyerCompanyId),
+    supplier: businesses.find((business) => business.id === trade.supplierCompanyId)
+  })) });
+});
+
+app.get('/api/v1/trades/:id', (req, res) => {
+  const trade = trades.find((item) => item.id === req.params.id);
+  if (!trade) return res.status(404).json({ error: 'Trade not found.' });
+  res.json({ item: {
+    ...trade,
+    request: tradeRequests.find((request) => request.id === trade.requestId),
+    quote: tradeQuotes.find((quote) => quote.id === trade.acceptedQuoteId),
+    buyer: businesses.find((business) => business.id === trade.buyerCompanyId),
+    supplier: businesses.find((business) => business.id === trade.supplierCompanyId),
+    services: serviceRequests.filter((item) => item.tradeId === trade.id)
+  }, stages: tradeStages });
+});
+
+app.post('/api/v1/trades/:id/stage', (req, res) => {
+  const trade = trades.find((item) => item.id === req.params.id);
+  if (!trade) return res.status(404).json({ error: 'Trade not found.' });
+  if (!requireLocalAdmin(req, res)) return;
+  const stage = String(req.body?.stage || '');
+  if (!tradeStages.includes(stage) && stage !== 'cancelled') return res.status(400).json({ error: 'Invalid trade stage.' });
+  if (stage === 'cancelled') {
+    trade.status = 'cancelled';
+  } else {
+    trade.stage = stage;
+    trade.stageIndex = tradeStages.indexOf(stage);
+  }
+  trade.reason = String(req.body?.reason || '').trim();
+  appendTradeEvent(trade, stage, 'Borderless ops', req.body?.detail || `Trade moved to ${stage}`, { reason: trade.reason });
+  res.json({ item: trade });
+});
+
+app.post('/api/v1/trades/:id/services', (req, res) => {
+  const trade = trades.find((item) => item.id === req.params.id);
+  if (!trade) return res.status(404).json({ error: 'Trade not found.' });
+  const allowedTypes = ['logistics', 'quality', 'payments', 'finance'];
+  const type = String(req.body?.type || '');
+  if (!allowedTypes.includes(type)) return res.status(400).json({ error: 'Invalid service type.' });
+  const service = {
+    id: `s_${crypto.randomUUID()}`, tradeId: trade.id, type, requestedBy: String(req.body?.requestedBy || 'buyer'),
+    partnerId: String(req.body?.partnerId || ''), partnerQuote: req.body?.partnerQuote || null,
+    status: 'requested', feeEarned: Number(req.body?.feeEarned || 0), createdAt: new Date().toISOString()
+  };
+  serviceRequests.push(service);
+  appendTradeEvent(trade, 'service_requested', req.body?.requestedBy || 'Buyer', `${type} service requested`, { serviceId: service.id });
+  res.status(201).json({ item: service });
+});
+
 app.get('/api/opportunities', (_req, res) => {
   res.json({ items: opportunities });
 });
@@ -865,6 +1042,20 @@ app.get('/api/opportunities/:id', (req, res) => {
   const buyer = businesses.find((business) => business.id === opportunity.buyerId);
   const supplier = businesses.find((business) => business.id === opportunity.supplierId);
   res.json({ item: { ...opportunity, buyer, supplier } });
+});
+
+app.post('/api/v1/services/:id/status', (req, res) => {
+  if (!requireLocalAdmin(req, res)) return;
+  const service = serviceRequests.find((item) => item.id === req.params.id);
+  if (!service) return res.status(404).json({ error: 'Service request not found.' });
+  const allowed = ['requested', 'quoted', 'accepted', 'delivered'];
+  if (!allowed.includes(req.body?.status)) return res.status(400).json({ error: 'Invalid service status.' });
+  service.status = req.body.status;
+  service.partnerQuote = req.body.partnerQuote || service.partnerQuote;
+  service.partnerId = req.body.partnerId || service.partnerId;
+  service.feeEarned = Number(req.body.feeEarned ?? service.feeEarned);
+  persistData();
+  res.json({ item: service });
 });
 
 app.post('/api/opportunities/:id/status', (req, res) => {

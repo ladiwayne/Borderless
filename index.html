@@ -7,9 +7,6 @@
     <meta name="description" content="Borderless marketplace, RFQ board, and sourcing hub" />
     <meta property="og:title" content="Borderless" />
     <meta property="og:description" content="Borderless marketplace, RFQ board, and sourcing hub" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="borderless-home">
@@ -22,12 +19,9 @@
         <button class="hubx-mobile-toggle" type="button" data-nav-toggle="mobileMenuHome" aria-label="Open navigation">Menu</button>
         <nav class="hubx-nav-links">
           <a href="index.html#marketplace" class="nav-link">Marketplace</a>
-          <a href="rfqs.html" class="nav-link">RFQ Board</a>
-          <a href="index.html#marketInsights" class="nav-link">Market Insights</a>
-          <a href="sourcing-hub.html" class="nav-link">Sourcing Hub</a>
+          <a href="rfqs.html" class="nav-link">Buyer requests</a>
           <a href="companies.html" class="nav-link">Companies</a>
-          <a href="opportunities.html" class="nav-link">Opportunities</a>
-          <a href="simulation.html" class="nav-link">Simulation</a>
+          <a href="trades.html" class="nav-link">Trades</a>
         </nav>
         <div class="hubx-nav-actions">
           <a href="dashboard.html" class="hubx-link">Workspace</a>
@@ -36,12 +30,9 @@
       </div>
       <div id="mobileMenuHome" class="hubx-mobile-menu">
         <a href="index.html#marketplace">Marketplace</a>
-        <a href="rfqs.html">RFQ Board</a>
-        <a href="index.html#marketInsights">Market Insights</a>
-        <a href="sourcing-hub.html">Sourcing Hub</a>
+        <a href="rfqs.html">Buyer requests</a>
         <a href="companies.html">Companies</a>
-        <a href="opportunities.html">Opportunities</a>
-        <a href="simulation.html">Simulation</a>
+        <a href="trades.html">Trades</a>
         <a href="dashboard.html">Workspace</a>
         <a href="account.html">Account</a>
         <a href="onboarding.html" class="mobile-cta-link">Start trading</a>
@@ -50,62 +41,42 @@
 
     <main>
       <!-- Hero Section with Background Image -->
-      <section class="home-hero" id="platform" style="background-image: linear-gradient(135deg, rgba(8, 24, 21, 0.94) 0%, rgba(8, 24, 21, 0.82) 48%, rgba(13, 143, 112, 0.38) 100%), url('assets/hero-trade.jpg');">
+      <section class="home-hero" id="platform" style="background-image: linear-gradient(135deg, rgba(18, 35, 29, 0.96) 0%, rgba(18, 35, 29, 0.84) 48%, rgba(23, 122, 91, 0.32) 100%), url('assets/market.jpg');">
         <div class="home-hero-glow"></div>
         <div class="home-container home-hero-grid">
           <div class="home-hero-copy">
-            <p class="home-eyebrow"><span></span> Operating System for African Cross-Border Trade</p>
-            <h1>Move African goods<br /><em>across borders.</em></h1>
-            <p class="home-hero-lead">Borderless connects verified buyers, certified exporters, and agricultural demand across Africa in one clear operating workspace. Accelerate transactions from first signal to certified port delivery.</p>
+            <p class="home-eyebrow">African cross-border trade</p>
+            <h1>Verified trade,<br />from request to delivery.</h1>
+            <p class="home-hero-lead">Borderless connects buyers with verified African exporters and provides logistics, quality, payment, and trade support through one clear workflow.</p>
             <div class="home-actions" id="start">
-              <a href="index.html#marketplace" class="home-button home-button-accent">Explore Marketplace <span>↗</span></a>
-              <a href="rfqs.html" class="home-button home-button-secondary">Browse Active RFQs <span>→</span></a>
-              <a href="sourcing-hub.html" class="home-text-link">Live Sourcing Corridors <span>→</span></a>
+              <a href="rfqs.html" class="home-button home-button-accent">Post a buyer request</a>
+              <a href="onboarding.html" class="home-button home-button-secondary">Join as a supplier</a>
             </div>
             <div class="home-proof">
-              <strong>01</strong>
-              <span>Discover. Verify. Move.<br />Streamlined in 3 connected stages.</span>
+              <span>Discover, verify, and manage cross-border trade in one workspace.</span>
             </div>
           </div>
           <div class="home-hero-art" aria-label="Agricultural goods prepared for export">
-            <img src="assets/hero-trade.jpg" alt="A large international export warehouse" />
+            <img src="assets/market.jpg" alt="African agricultural produce prepared for market" />
             <div class="home-art-card">
-              <span class="home-live-dot"></span>
               <div>
-                <strong>Live trade corridor</strong>
-                <small>East Africa → Rotterdam</small>
+                <strong>Active trade corridor</strong>
+                <small>East Africa to Rotterdam</small>
               </div>
-              <b>15 MT Reefer</b>
+              <b>15 MT reefer</b>
             </div>
-            <div class="home-art-stamp">SOURCE<br />WITH TRUST</div>
           </div>
         </div>
-        <div class="home-scroll-cue">Scroll to explore <span>↓</span></div>
       </section>
 
-      <!-- Intro Stats Section with Background Image -->
-      <section class="home-intro home-container" style="background-image: linear-gradient(180deg, rgba(9, 27, 24, 0.93) 0%, rgba(9, 27, 24, 0.87) 100%), url('assets/market.jpg');">
-        <p class="home-eyebrow home-eyebrow-dark"><span></span> Unified African Trade Infrastructure</p>
-        <div class="home-intro-grid">
-          <h2>From first discovery<br />to destination port.</h2>
-          <p>Global trade is too important to be fragmented across spreadsheets and informal chats. Borderless brings verified suppliers, laboratory quality specs, RFQs, and live corridor logistics into a single, high-trust system.</p>
-        </div>
-        <div class="home-stat-row">
-          <div><strong>1,284</strong><span>active commodity listings</span></div>
-          <div><strong>312</strong><span>open buyer RFQ tenders</span></div>
-          <div><strong>42</strong><span>connected export markets</span></div>
-          <div><strong>24/7</strong><span>AI market intelligence</span></div>
-        </div>
-      </section>
-
-      <!-- The Borderless Toolkit / Products Section with Visual Image Cards -->
+      <!-- Marketplace overview -->
       <section class="home-products home-container" id="products">
         <div class="home-section-heading">
           <div>
             <p class="home-eyebrow home-eyebrow-dark"><span></span> The Borderless Toolkit</p>
             <h2>Everything you need<br />to move trade.</h2>
           </div>
-          <p>Three focused products. One synchronized view of commodity supply, buyer demand, and corridor logistics.</p>
+          <p>Find supply, publish demand, or manage an active trade.</p>
         </div>
         <div class="home-product-grid">
           <a href="index.html#marketplace" class="home-product-card home-product-card-tall">
@@ -147,12 +118,12 @@
         </div>
       </section>
 
-      <!-- 3-Stage Connected Trade Engine (Reduced from 9 stages to 3 stages) -->
+      <!-- How trade moves -->
       <section class="home-journey home-container" id="journey">
         <div class="home-section-heading">
           <div>
-            <p class="home-eyebrow home-eyebrow-dark"><span></span> The Borderless Trade Engine</p>
-            <h2>One transaction.<br />Three connected stages.</h2>
+            <p class="home-eyebrow home-eyebrow-dark">How Borderless works</p>
+            <h2>One clear trade workflow.</h2>
           </div>
           <p>We condensed cross-border agricultural trade into three high-velocity, trust-verified stages—from first harvest signal to certified port delivery and settlement.</p>
         </div>
@@ -169,9 +140,9 @@
               <h3>Discover &amp; Match</h3>
               <p class="home-stage-lead">Instant visibility into live commodity volumes, harvest availability, and verified buyer demand.</p>
               <ul class="home-stage-points">
-                <li><span>✦</span> Real-time benchmark pricing across 6 core African agricultural commodities</li>
-                <li><span>✦</span> Direct matching between East/West African exporters and qualified global buyers</li>
-                <li><span>✦</span> AI-powered market pulse and weekly corridor demand analysis</li>
+                <li>Benchmark pricing across core African agricultural commodities</li>
+                                <li>Matching between African exporters and qualified buyers</li>
+                                <li>Weekly corridor demand and market analysis</li>
               </ul>
               <div class="home-stage-action">
                 <a href="index.html#marketplace" class="home-stage-link">Browse live listings <span>→</span></a>
@@ -191,9 +162,9 @@
               <h3>Verify &amp; Transact</h3>
               <p class="home-stage-lead">Turn informal inquiries into binding, audit-ready trade contracts with verified counterparties.</p>
               <ul class="home-stage-points">
-                <li><span>✦</span> Rigorous business verification (KYC/KYB, SENASA &amp; KEBS registration)</li>
-                <li><span>✦</span> Certified lab inspection specs (SGS reports, moisture &amp; purity profiles)</li>
-                <li><span>✦</span> Standardized RFQ agreements with transparent FOB/CFR pricing</li>
+                <li>Business verification and registration checks</li>
+                                <li>Lab inspection specifications and quality reports</li>
+                                <li>Standardized requests and transparent commercial terms</li>
               </ul>
               <div class="home-stage-action">
                 <a href="rfqs.html" class="home-stage-link">Explore active RFQs <span>→</span></a>
@@ -213,9 +184,9 @@
               <h3>Move &amp; Settle</h3>
               <p class="home-stage-lead">End-to-end execution from packing house to destination port with milestone-based clearance.</p>
               <ul class="home-stage-points">
-                <li><span>✦</span> Reefer container bookings and continuous cold-chain temperature telemetry</li>
-                <li><span>✦</span> Automated export documentation (Bill of Lading, phytosanitary certs)</li>
-                <li><span>✦</span> Secure cross-border escrow release upon SGS destination inspection</li>
+                <li>Reefer bookings and shipment status</li>
+                                <li>Export documents such as bills of lading and phytosanitary certificates</li>
+                                <li>Payment milestones confirmed against destination inspection</li>
               </ul>
               <div class="home-stage-action">
                 <a href="sourcing-hub.html" class="home-stage-link">Open Sourcing Hub <span>→</span></a>
@@ -225,8 +196,8 @@
         </div>
       </section>
 
-      <!-- Services / Operator Section with Background Image -->
-      <section class="home-services" id="services" style="background-image: linear-gradient(90deg, rgba(8, 24, 21, 0.96) 0%, rgba(8, 24, 21, 0.88) 60%, rgba(8, 24, 21, 0.72) 100%), url('assets/sourcing-team.jpg');">
+      <!-- Trade participants -->
+      <section class="home-services" id="services">
         <div class="home-container">
           <div class="home-section-heading home-services-heading">
             <div>
@@ -264,7 +235,7 @@
         </div>
       </section>
 
-      <!-- Market Pulse & Gemini AI Market Insights -->
+      <!-- Market Pulse &amp; Market Insights -->
       <section class="home-market home-container" id="marketplace">
         <div class="home-market-copy">
           <p class="home-eyebrow home-eyebrow-dark"><span></span> Real-Time Signals</p>
@@ -301,13 +272,12 @@
             <a href="rfqs.html" class="home-board-footer">View all market activity <span>→</span></a>
           </div>
 
-          <!-- Market Insights: Gemini-analyzed weekly market trends below .home-market-board -->
+          <!-- Weekly market trends -->
           <div class="home-market-insights" id="marketInsights">
             <div class="home-insights-top">
               <div class="home-insights-badge">
-                <span class="home-insights-sparkle">✦</span>
                 <strong>Market Insights</strong>
-                <span class="home-insights-powered">Gemini AI</span>
+                <span class="home-insights-powered">Market data</span>
               </div>
               <button type="button" class="home-insights-refresh" id="refreshInsightsBtn" aria-label="Refresh Insights" title="Refresh weekly trade trends">
                 <span class="refresh-spinner" id="refreshSpinner">↻</span>
@@ -328,7 +298,7 @@
       </section>
 
       <!-- Final Call to Action Section with Background Image -->
-      <section class="home-final-cta" id="contact" style="background-image: linear-gradient(135deg, rgba(8, 35, 29, 0.94) 0%, rgba(13, 143, 112, 0.88) 100%), url('assets/hero-trade.jpg');">
+      <section class="home-final-cta" id="contact" style="background-image: linear-gradient(135deg, rgba(18, 35, 29, 0.96) 0%, rgba(23, 122, 91, 0.88) 100%), url('assets/sesame.jpg');">
         <div class="home-container">
           <p class="home-eyebrow"><span></span> Your next move starts here</p>
           <h2>Trade with less noise.<br /><em>Move with more certainty.</em></h2>
@@ -349,22 +319,19 @@
         </div>
         <div class="home-footer-links">
           <div>
-            <strong>Markets</strong>
+            <strong>Discover</strong>
             <a href="index.html#marketplace">Marketplace</a>
-            <a href="rfqs.html">RFQ Board</a>
-            <a href="index.html#marketInsights">Market Insights</a>
+            <a href="rfqs.html">Buyer requests</a>
           </div>
           <div>
             <strong>Network</strong>
-            <a href="companies.html">Verified Companies</a>
-            <a href="sourcing-hub.html">Sourcing Hub</a>
-            <a href="opportunities.html">Opportunities</a>
+            <a href="companies.html">Verified companies</a>
+            <a href="trades.html">Trades</a>
           </div>
           <div>
-            <strong>Operations</strong>
+            <strong>Account</strong>
             <a href="dashboard.html">Workspace</a>
-            <a href="simulation.html">Trade Simulator</a>
-            <a href="account.html">Account</a>
+            <a href="account.html">Sign in</a>
           </div>
         </div>
         <small>© 2026 Borderless. Built for clear, verified African trade.</small>

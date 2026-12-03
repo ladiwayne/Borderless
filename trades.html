@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borderless | Trade Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+</head>
+<body class="hubx-body phase-body">
+  <header class="hubx-main-nav phase-nav">
+    <div class="hubx-nav-inner"><a href="index.html" class="hubx-logo"><span class="home-logo-mark">B</span>Borderless</a><a href="dashboard.html" class="hubx-cta">Workspace</a></div>
+  </header>
+  <main class="phase-main">
+    <section class="phase-page-heading phase-heading-compact"><div><p class="phase-kicker">Borderless V1</p><h1>Trade tracker</h1><p>Verified request, competitive quotes, accepted trade, quality gate, and shipment.</p></div></section>
+    <section class="phase-panel"><div class="phase-panel-heading"><div><p class="phase-kicker">Active trades</p><h2>Trade progress</h2></div></div><div id="trade-list" class="phase-table"><div class="phase-empty">Loading trades...</div></div></section>
+    <section id="trade-detail" class="phase-content-grid" hidden></section>
+  </main>
+  <script src="trades.js"></script>
+</body>
+</html>
