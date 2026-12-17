@@ -1,0 +1,823 @@
+{
+  "users": [],
+  "businesses": [
+    {
+      "id": "b1",
+      "name": "Danson Tanzania Limited",
+      "role": "supplier",
+      "country": "Tanzania",
+      "markets": [
+        "Netherlands",
+        "Kenya",
+        "UAE"
+      ],
+      "categories": [
+        "Avocado",
+        "Fresh produce"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2014",
+      "certifications": [
+        "Global GAP",
+        "Phytosanitary ready"
+      ],
+      "description": "Export-focused grower and packhouse supplying consistent Grade A Hass avocado.",
+      "productsListed": 8,
+      "rfqsCreated": 2,
+      "opportunities": 6
+    },
+    {
+      "id": "b2",
+      "name": "FreshHarvest Buyer Group",
+      "role": "buyer",
+      "country": "United Arab Emirates",
+      "markets": [
+        "UAE",
+        "Saudi Arabia",
+        "Kenya"
+      ],
+      "categories": [
+        "Grains",
+        "Oilseeds"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2019",
+      "certifications": [
+        "Importer licence"
+      ],
+      "description": "Regional food importer sourcing reliable agricultural supply for distribution partners.",
+      "productsListed": 0,
+      "rfqsCreated": 7,
+      "opportunities": 3,
+      "verificationChecklist": {
+        "cacRegistration": true,
+        "exportRegistration": false,
+        "warehouseVisit": true,
+        "references": false,
+        "documentsSeen": false
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Northstar Exporters",
+      "role": "supplier",
+      "country": "Nigeria",
+      "markets": [
+        "UAE",
+        "India",
+        "Turkey"
+      ],
+      "categories": [
+        "Sesame",
+        "Cashew"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2011",
+      "certifications": [
+        "SON certified"
+      ],
+      "description": "Specialist exporter of cleaned sesame and responsibly sourced cashew from West Africa.",
+      "productsListed": 12,
+      "rfqsCreated": 1,
+      "opportunities": 9
+    },
+    {
+      "id": "b4",
+      "name": "Kigali Fresh Routes",
+      "role": "supplier",
+      "country": "Rwanda",
+      "markets": [
+        "Kenya",
+        "Uganda",
+        "UAE"
+      ],
+      "categories": [
+        "Coffee",
+        "Horticulture"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2016",
+      "certifications": [
+        "Rwanda FDA"
+      ],
+      "description": "Specialist exporter connecting East African growers with buyers seeking consistent supply.",
+      "productsListed": 7,
+      "rfqsCreated": 2,
+      "opportunities": 4
+    },
+    {
+      "id": "b5",
+      "name": "Abidjan Cacao Cooperative",
+      "role": "supplier",
+      "country": "Cote d’Ivoire",
+      "markets": [
+        "France",
+        "Netherlands",
+        "Ghana"
+      ],
+      "categories": [
+        "Cocoa",
+        "Cocoa products"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2008",
+      "certifications": [
+        "Rainforest Alliance"
+      ],
+      "description": "Cooperative network supplying traceable fermented cocoa beans.",
+      "productsListed": 9,
+      "rfqsCreated": 3,
+      "opportunities": 5
+    },
+    {
+      "id": "b6",
+      "name": "Lagos Agro Commodities",
+      "role": "supplier",
+      "country": "Nigeria",
+      "markets": [
+        "Egypt",
+        "India",
+        "UAE"
+      ],
+      "categories": [
+        "Ginger",
+        "Hibiscus",
+        "Sesame"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2020",
+      "certifications": [
+        "Export permit submitted"
+      ],
+      "description": "Agri-commodity exporter with consolidated supply from Northern Nigeria.",
+      "productsListed": 5,
+      "rfqsCreated": 1,
+      "opportunities": 2
+    },
+    {
+      "id": "b7",
+      "name": "Maputo Grain House",
+      "role": "supplier",
+      "country": "Mozambique",
+      "markets": [
+        "Malawi",
+        "Zimbabwe",
+        "Tanzania"
+      ],
+      "categories": [
+        "Maize",
+        "Pulses"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2013",
+      "certifications": [
+        "SENASA equivalent"
+      ],
+      "description": "Regional grain supplier serving Southern African food and feed buyers.",
+      "productsListed": 6,
+      "rfqsCreated": 2,
+      "opportunities": 4
+    },
+    {
+      "id": "b8",
+      "name": "Nairobi Tea & Produce",
+      "role": "supplier",
+      "country": "Kenya",
+      "markets": [
+        "Egypt",
+        "United Kingdom",
+        "UAE"
+      ],
+      "categories": [
+        "Tea",
+        "Avocado",
+        "Macadamia"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2010",
+      "certifications": [
+        "Global GAP"
+      ],
+      "description": "Kenyan producer and exporter with farm-level traceability.",
+      "productsListed": 11,
+      "rfqsCreated": 1,
+      "opportunities": 7
+    },
+    {
+      "id": "b9",
+      "name": "Accra Harvest Link",
+      "role": "supplier",
+      "country": "Ghana",
+      "markets": [
+        "Nigeria",
+        "Togo",
+        "Netherlands"
+      ],
+      "categories": [
+        "Pineapple",
+        "Cocoa",
+        "Plantain"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2021",
+      "certifications": [
+        "Documents under review"
+      ],
+      "description": "Fresh produce aggregator sourcing from smallholder farms in Ghana.",
+      "productsListed": 4,
+      "rfqsCreated": 1,
+      "opportunities": 2
+    },
+    {
+      "id": "b10",
+      "name": "Addis Pulse Exporters",
+      "role": "supplier",
+      "country": "Ethiopia",
+      "markets": [
+        "Saudi Arabia",
+        "UAE",
+        "Italy"
+      ],
+      "categories": [
+        "Coffee",
+        "Sesame",
+        "Pulses"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2007",
+      "certifications": [
+        "ECX registered"
+      ],
+      "description": "Export partner for specialty coffee and Ethiopian pulses.",
+      "productsListed": 10,
+      "rfqsCreated": 2,
+      "opportunities": 6
+    },
+    {
+      "id": "b11",
+      "name": "Dakar Cashew Works",
+      "role": "supplier",
+      "country": "Senegal",
+      "markets": [
+        "India",
+        "Vietnam",
+        "Turkey"
+      ],
+      "categories": [
+        "Cashew",
+        "Peanuts"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2015",
+      "certifications": [
+        "HACCP"
+      ],
+      "description": "West African processor and exporter of graded nuts and kernels.",
+      "productsListed": 8,
+      "rfqsCreated": 2,
+      "opportunities": 4
+    },
+    {
+      "id": "b12",
+      "name": "Lusaka Farm Gate",
+      "role": "supplier",
+      "country": "Zambia",
+      "markets": [
+        "DRC",
+        "Tanzania",
+        "South Africa"
+      ],
+      "categories": [
+        "Soybean",
+        "Maize",
+        "Wheat"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2018",
+      "certifications": [
+        "Registration submitted"
+      ],
+      "description": "Commercial farm network supplying staple crops across Southern Africa.",
+      "productsListed": 5,
+      "rfqsCreated": 1,
+      "opportunities": 2
+    },
+    {
+      "id": "b13",
+      "name": "Dubai FoodLink Imports",
+      "role": "buyer",
+      "country": "United Arab Emirates",
+      "markets": [
+        "East Africa",
+        "West Africa",
+        "India"
+      ],
+      "categories": [
+        "Fresh produce",
+        "Grains"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2012",
+      "certifications": [
+        "Importer licence",
+        "ISO 22000"
+      ],
+      "description": "Food distribution group sourcing dependable agricultural supply for the Gulf.",
+      "productsListed": 0,
+      "rfqsCreated": 8,
+      "opportunities": 6
+    },
+    {
+      "id": "b14",
+      "name": "Jeddah Meridian Foods",
+      "role": "buyer",
+      "country": "Saudi Arabia",
+      "markets": [
+        "Sudan",
+        "Ethiopia",
+        "Nigeria"
+      ],
+      "categories": [
+        "Sesame",
+        "Pulses",
+        "Nuts"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2006",
+      "certifications": [
+        "SFDA registered"
+      ],
+      "description": "Saudi food manufacturer and importer seeking reliable commodity partners.",
+      "productsListed": 0,
+      "rfqsCreated": 6,
+      "opportunities": 5
+    },
+    {
+      "id": "b15",
+      "name": "Rotterdam Fresh Exchange",
+      "role": "buyer",
+      "country": "Netherlands",
+      "markets": [
+        "Kenya",
+        "Tanzania",
+        "Ghana"
+      ],
+      "categories": [
+        "Avocado",
+        "Pineapple",
+        "Mango"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2015",
+      "certifications": [
+        "BRCGS"
+      ],
+      "description": "European produce buyer coordinating weekly supply into Rotterdam.",
+      "productsListed": 0,
+      "rfqsCreated": 7,
+      "opportunities": 8
+    },
+    {
+      "id": "b16",
+      "name": "Cairo Grain Procurement",
+      "role": "buyer",
+      "country": "Egypt",
+      "markets": [
+        "Sudan",
+        "Ethiopia",
+        "Kenya"
+      ],
+      "categories": [
+        "Maize",
+        "Wheat",
+        "Sesame"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2017",
+      "certifications": [
+        "Importer review"
+      ],
+      "description": "Industrial food buyer seeking predictable grain and oilseed supply.",
+      "productsListed": 0,
+      "rfqsCreated": 5,
+      "opportunities": 3
+    },
+    {
+      "id": "b17",
+      "name": "Mumbai Origin Foods",
+      "role": "buyer",
+      "country": "India",
+      "markets": [
+        "Nigeria",
+        "Senegal",
+        "Tanzania"
+      ],
+      "categories": [
+        "Cashew",
+        "Sesame",
+        "Cocoa"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2009",
+      "certifications": [
+        "FSSAI registered"
+      ],
+      "description": "Ingredient buyer sourcing African commodities for food manufacturing.",
+      "productsListed": 0,
+      "rfqsCreated": 9,
+      "opportunities": 7
+    },
+    {
+      "id": "b18",
+      "name": "Nairobi Retail Supply Co",
+      "role": "buyer",
+      "country": "Kenya",
+      "markets": [
+        "Uganda",
+        "Tanzania",
+        "Zambia"
+      ],
+      "categories": [
+        "Rice",
+        "Pulses",
+        "Fresh produce"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2018",
+      "certifications": [
+        "KEBS registered"
+      ],
+      "description": "Retail and hospitality supplier buying across East African corridors.",
+      "productsListed": 0,
+      "rfqsCreated": 4,
+      "opportunities": 3
+    },
+    {
+      "id": "b19",
+      "name": "Lome Food Processors",
+      "role": "buyer",
+      "country": "Togo",
+      "markets": [
+        "Ghana",
+        "Benin",
+        "Nigeria"
+      ],
+      "categories": [
+        "Maize",
+        "Cassava",
+        "Soybean"
+      ],
+      "verificationStatus": "pending",
+      "yearEstablished": "2022",
+      "certifications": [
+        "Documents under review"
+      ],
+      "description": "Regional processor looking for dependable raw agricultural inputs.",
+      "productsListed": 0,
+      "rfqsCreated": 3,
+      "opportunities": 2
+    },
+    {
+      "id": "b20",
+      "name": "Paris Cacao & Coffee House",
+      "role": "buyer",
+      "country": "France",
+      "markets": [
+        "Cote d’Ivoire",
+        "Ghana",
+        "Ethiopia"
+      ],
+      "categories": [
+        "Cocoa",
+        "Coffee"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2005",
+      "certifications": [
+        "Rainforest Alliance buyer"
+      ],
+      "description": "Specialty ingredient buyer with long-term African sourcing programs.",
+      "productsListed": 0,
+      "rfqsCreated": 6,
+      "opportunities": 5
+    },
+    {
+      "id": "b21",
+      "name": "Mombasa Milling Partners",
+      "role": "buyer",
+      "country": "Kenya",
+      "markets": [
+        "Tanzania",
+        "Uganda",
+        "Zambia"
+      ],
+      "categories": [
+        "Maize",
+        "Wheat",
+        "Rice"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2014",
+      "certifications": [
+        "KEBS registered"
+      ],
+      "description": "Millers and food manufacturers sourcing staple grains for East African markets.",
+      "productsListed": 0,
+      "rfqsCreated": 5,
+      "opportunities": 4
+    },
+    {
+      "id": "b22",
+      "name": "Kaduna Sesame Cooperative",
+      "role": "supplier",
+      "country": "Nigeria",
+      "markets": [
+        "UAE",
+        "India"
+      ],
+      "categories": [
+        "Sesame"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2017",
+      "certifications": [
+        "NEPC registered"
+      ],
+      "description": "Northern Nigerian sesame grower group with consolidated export lots.",
+      "productsListed": 3,
+      "rfqsCreated": 0,
+      "opportunities": 0
+    },
+    {
+      "id": "b23",
+      "name": "Kano Grain Exporters",
+      "role": "supplier",
+      "country": "Nigeria",
+      "markets": [
+        "UAE",
+        "Turkey"
+      ],
+      "categories": [
+        "Sesame",
+        "Grains"
+      ],
+      "verificationStatus": "verified",
+      "yearEstablished": "2015",
+      "certifications": [
+        "Export licence on file"
+      ],
+      "description": "Nigerian exporter of cleaned sesame and other grains with export documentation.",
+      "productsListed": 4,
+      "rfqsCreated": 0,
+      "opportunities": 0
+    }
+  ],
+  "verificationQueue": [
+    {
+      "id": "v1",
+      "businessId": "b2",
+      "requestedAt": "Today, 08:14",
+      "reason": "New buyer profile submitted for review"
+    }
+  ],
+  "researchRequests": [],
+  "researchIntroductions": [],
+  "rfqs": [
+    {
+      "id": "r1797523201498",
+      "buyerBusinessId": "b13",
+      "buyerName": "Dubai FoodLink Imports",
+      "role": "buyer",
+      "status": "matched",
+      "qty": 10,
+      "order": 0,
+      "title": "Sesame QA lot",
+      "origin": "Nigeria",
+      "destination": "UAE",
+      "targetPrice": 1180,
+      "currency": "USD",
+      "incoterm": "FOB",
+      "description": "Specifications to be confirmed.",
+      "locationLabel": "Nigeria → UAE",
+      "daysLabel": "Open · 7 days left",
+      "quotes": [
+        {
+          "id": "q1797523201525",
+          "supplierBusinessId": "b3",
+          "supplierName": "Northstar Exporters",
+          "price": 1150,
+          "currency": "USD",
+          "incoterm": "FOB",
+          "qty": 10,
+          "leadTime": "21 days",
+          "notes": "",
+          "status": "accepted",
+          "createdAt": "2026-12-17T16:00:01.525Z"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "buyerBusinessId": "b13",
+      "buyerName": "Dubai FoodLink Imports",
+      "role": "buyer",
+      "status": "live",
+      "isDemo": true,
+      "qty": 40,
+      "order": 1,
+      "title": "White sesame seed, 40 MT, FOB Lagos",
+      "description": "Need inspection certificate, moisture profile, and two shipment slots in August.",
+      "locationLabel": "Destination: UAE",
+      "origin": "Nigeria",
+      "destination": "UAE",
+      "targetPrice": 740,
+      "currency": "USD",
+      "incoterm": "FOB",
+      "assignedSuppliers": [
+        {
+          "businessId": "b3",
+          "name": "Northstar Exporters",
+          "reason": "Verified Nigerian exporter with sesame capacity."
+        },
+        {
+          "businessId": "b22",
+          "name": "Kaduna Sesame Cooperative",
+          "reason": "Verified grower group with matching product and available volume."
+        },
+        {
+          "businessId": "b23",
+          "name": "Kano Grain Exporters",
+          "reason": "Verified exporter with sesame lots and export documentation."
+        }
+      ],
+      "quotes": [],
+      "daysLabel": "Urgent · 2 days left"
+    },
+    {
+      "id": "r2",
+      "role": "exporter",
+      "status": "archived",
+      "qty": 15,
+      "order": 2,
+      "title": "Looking for reefer logistics partner for avocado",
+      "description": "Weekly cold-chain movement to Rotterdam, 15 MT average load.",
+      "locationLabel": "Origin: Tanzania",
+      "daysLabel": "Open · 5 days left"
+    },
+    {
+      "id": "r3",
+      "buyerBusinessId": "b14",
+      "buyerName": "Jeddah Meridian Foods",
+      "role": "buyer",
+      "status": "archived",
+      "qty": 25,
+      "order": 3,
+      "title": "Raw cashew kernel W240, 25 MT CIF Jeddah",
+      "description": "Buyer requests lab test, broken ratio details, and sample timeline before final quote.",
+      "locationLabel": "Destination: Saudi Arabia",
+      "origin": "Benin",
+      "destination": "Saudi Arabia",
+      "targetPrice": 980,
+      "currency": "USD",
+      "incoterm": "CIF",
+      "quotes": [],
+      "daysLabel": "Open · 4 days left"
+    },
+    {
+      "id": "r4",
+      "buyerBusinessId": "b21",
+      "buyerName": "Mombasa Milling Partners",
+      "role": "buyer",
+      "status": "archived",
+      "qty": 60,
+      "order": 4,
+      "title": "Yellow maize feed grade, 60 MT, CFR Mombasa",
+      "description": "Immediate supplier confirmation required with SGS report and packing details.",
+      "locationLabel": "Destination: Kenya",
+      "origin": "Tanzania",
+      "destination": "Kenya",
+      "targetPrice": 560,
+      "currency": "USD",
+      "incoterm": "CFR",
+      "quotes": [],
+      "daysLabel": "Urgent · 24h left"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "o1797523201530",
+      "title": "Sesame QA lot, 10 MT",
+      "rfqId": "r1797523201498",
+      "buyerId": "b13",
+      "supplierId": "b3",
+      "status": "quote_accepted",
+      "priority": "medium",
+      "nextAction": "Borderless ops: agree contract terms and book inspection",
+      "value": "USD 11,500",
+      "updatedAt": "Just now",
+      "quoteId": "q1797523201525",
+      "messages": [
+        {
+          "id": "m1797523201574",
+          "from": "Borderless",
+          "text": "Northstar Exporters's quote was accepted at USD 1,150 / MT for 10 MT.",
+          "time": "Just now"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "quote_accepted",
+          "label": "Quote accepted",
+          "owner": "Buyer",
+          "status": "complete"
+        },
+        {
+          "id": "contract",
+          "label": "Contract and payment terms",
+          "owner": "Buyer + exporter",
+          "status": "pending"
+        },
+        {
+          "id": "inspection",
+          "label": "Pre-shipment inspection",
+          "owner": "Borderless ops + lab",
+          "status": "in_progress"
+        },
+        {
+          "id": "cargo",
+          "label": "Cargo ready",
+          "owner": "Exporter",
+          "status": "pending"
+        },
+        {
+          "id": "departure",
+          "label": "Shipment departed",
+          "owner": "Freight partner",
+          "status": "pending"
+        },
+        {
+          "id": "arrival",
+          "label": "Arrived at destination",
+          "owner": "Freight partner",
+          "status": "pending"
+        },
+        {
+          "id": "delivery",
+          "label": "Delivery confirmed",
+          "owner": "Buyer",
+          "status": "pending"
+        },
+        {
+          "id": "settlement",
+          "label": "Payment settled with partner",
+          "owner": "Buyer + licensed partner",
+          "status": "pending"
+        }
+      ],
+      "services": [
+        {
+          "type": "logistics",
+          "name": "Logistics & fulfilment",
+          "status": "requested",
+          "requestedBy": "",
+          "provider": "QA logistics partner",
+          "partnerQuote": "",
+          "feeEarned": ""
+        },
+        {
+          "type": "quality",
+          "name": "Inspection & lab testing",
+          "status": "not_requested",
+          "provider": "",
+          "partnerQuote": "",
+          "feeEarned": ""
+        },
+        {
+          "type": "payment",
+          "name": "Payments & finance referral",
+          "status": "not_requested",
+          "provider": "",
+          "partnerQuote": "",
+          "feeEarned": ""
+        },
+        {
+          "type": "intelligence",
+          "name": "Market snapshot",
+          "status": "not_requested",
+          "provider": "",
+          "partnerQuote": "",
+          "feeEarned": ""
+        }
+      ],
+      "qualityResult": "pending",
+      "events": [
+        {
+          "type": "stage_changed",
+          "actor": "Borderless ops",
+          "note": "quote_accepted → quote_accepted",
+          "at": "2026-12-17T18:52:31.848Z"
+        }
+      ]
+    }
+  ]
+}

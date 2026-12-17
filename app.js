@@ -7,6 +7,13 @@ const state = {
 
 document.addEventListener('DOMContentLoaded', async () => {
   setupGroupedButtons();
+  const homeRequestShortcut = document.querySelector('[data-home-request-shortcut]');
+  homeRequestShortcut?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const product = String(new FormData(homeRequestShortcut).get('product') || '').trim();
+    const query = product ? `?product=${encodeURIComponent(product)}` : '';
+    window.location.href = `rfqs.html${query}#request`;
+  });
 
   await loadMarketplace();
   await loadRfqs();
@@ -73,14 +80,48 @@ async function loadRfqs() {
   }
 
   try {
-    const response = await fetch('/api/rfqs');
+    const [response, suppliersResponse] = await Promise.all([
+      fetch('/api/rfqs'),
+      fetch('/api/businesses?role=supplier&status=verified'),
+    ]);
     const data = await response.json();
+    const suppliersData = await suppliersResponse.json();
     state.rfqs = Array.isArray(data.items) ? data.items : [];
     if (!state.rfqs.length) {
+      board.innerHTML = '<div class="phase-empty">No reviewed buyer requests are live yet. Borderless ops reviews each request before matching exporters.</div>';
       return;
     }
 
-    board.innerHTML = state.rfqs.map((item) => renderRfqCard(item)).join('');
+    const suppliers = Array.isArray(suppliersData.items) ? suppliersData.items : [];
+    board.innerHTML = state.rfqs.map((item) => renderRfqCard(item, suppliers)).join('');
+    board.querySelectorAll('[data-rfq-quote-form]').forEach((form) => form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const body = Object.fromEntries(new FormData(form).entries());
+      try {
+        const quoteResponse = await fetch(`/api/rfqs/${encodeURIComponent(form.dataset.rfqQuoteForm)}/quotes`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        });
+        const quoteData = await quoteResponse.json();
+        if (!quoteResponse.ok) throw new Error(quoteData.error || 'Unable to submit quote.');
+        const message = document.getElementById('rfqActionMessage');
+        if (message) message.textContent = 'Quote submitted to Borderless for this matched request.';
+        await loadRfqs();
+      } catch (error) {
+        const message = document.getElementById('rfqActionMessage');
+        if (message) message.textContent = error.message;
+      }
+    }));
+    board.querySelectorAll('[data-accept-quote]').forEach((button) => button.addEventListener('click', async () => {
+      try {
+        const acceptResponse = await fetch(`/api/rfqs/${encodeURIComponent(button.dataset.rfqId)}/quotes/${encodeURIComponent(button.dataset.acceptQuote)}/accept`, { method: 'POST' });
+        const acceptData = await acceptResponse.json();
+        if (!acceptResponse.ok) throw new Error(acceptData.error || 'Unable to accept quote.');
+        window.location.href = `opportunities.html?opportunity=${encodeURIComponent(acceptData.item.id)}`;
+      } catch (error) {
+        const message = document.getElementById('rfqActionMessage');
+        if (message) message.textContent = error.message;
+      }
+    }));
   } catch {
     state.rfqs = Array.from(board.querySelectorAll('.v2-rfq-card')).map((card) => ({
       role: card.getAttribute('data-role') || 'buyer',
@@ -494,15 +535,28 @@ function renderMarketplaceCard(item) {
   `;
 }
 
-function renderRfqCard(item) {
-  const roleText = item.role === 'exporter' ? 'Exporter RFQ' : 'Buyer RFQ';
+function renderRfqCard(item, suppliers = []) {
+  const roleText = item.isDemo ? 'Pilot example' : item.role === 'exporter' ? 'Exporter request' : 'Buyer request';
   const soft = item.role === 'exporter' ? ' v2-tag-soft' : '';
+  const quotes = Array.isArray(item.quotes) ? item.quotes : [];
+  const benchmark = item.priceBenchmark ? `<div class="phase-price-benchmark"><span>Public-data benchmark</span><strong>${escapeHtml(item.priceBenchmark.currency || item.currency || 'USD')} ${Number(item.priceBenchmark.amount).toLocaleString()} / MT</strong><small>${escapeHtml(item.priceBenchmark.source || 'Public data')} · added by Borderless ops</small></div>` : '';
+  const quoteRows = quotes.map((quote) => `<div class="phase-quote-row"><div><strong>${escapeHtml(quote.supplierName || 'Verified exporter')}</strong><small>${escapeHtml(quote.incoterm || '')} · ${Number(quote.qty || 0)} MT · Ready ${escapeHtml(quote.readyDate || quote.leadTime || 'date pending')} · Valid to ${escapeHtml(quote.validUntil || 'not specified')}</small>${quote.notes ? `<small>${escapeHtml(quote.notes)}</small>` : ''}</div><strong>${escapeHtml(quote.currency || item.currency || 'USD')} ${Number(quote.price || 0).toLocaleString()} / MT</strong><span>${escapeHtml((quote.status || 'submitted').replaceAll('_', ' '))}</span>${quote.status === 'submitted' && ['live', 'quotes_in'].includes(item.status) ? `<button type="button" class="phase-button phase-button-secondary" data-rfq-id="${escapeHtml(item.id)}" data-accept-quote="${escapeHtml(quote.id)}">Accept quote</button>` : ''}</div>`).join('');
+  const assignedIds = new Set((item.assignedSuppliers || []).map((assignment) => assignment.businessId));
+  const matchedSuppliers = suppliers.filter((supplier) => assignedIds.has(supplier.id));
+  const supplierOptions = matchedSuppliers.map((supplier) => `<option value="${escapeHtml(supplier.id)}">${escapeHtml(supplier.name)} · ${escapeHtml(supplier.country)}</option>`).join('');
+  const quoteForm = item.role === 'buyer' && ['live', 'quotes_in'].includes(item.status) && matchedSuppliers.length ? `<details class="phase-quote-details"><summary>Submit a quote · ${quotes.length} received</summary><form class="phase-quote-form" data-rfq-quote-form="${escapeHtml(item.id)}"><select name="supplierBusinessId" required><option value="">Matched exporter</option>${supplierOptions}</select><input name="price" type="number" min="0.01" step="0.01" required placeholder="Price / MT" aria-label="Quote price per metric ton" /><input name="qty" type="number" min="0.01" step="0.01" required value="${Number(item.qty || 0)}" aria-label="Available volume in metric tons" /><select name="incoterm" aria-label="Quote Incoterm"><option value="${escapeHtml(item.incoterm || 'FOB')}">${escapeHtml(item.incoterm || 'FOB')}</option><option value="FOB">FOB</option><option value="CFR">CFR</option><option value="CIF">CIF</option><option value="FCA">FCA</option><option value="EXW">EXW</option></select><input name="readyDate" required placeholder="Cargo ready date" aria-label="Cargo ready date" /><input name="validUntil" type="date" required aria-label="Quote valid until" /><textarea name="notes" placeholder="Specification fit, quality documents, and terms" aria-label="Quote notes"></textarea><label class="phase-quote-option"><input name="requestFreight" type="checkbox" value="true" /> Include a partner freight estimate</label><button class="phase-button phase-button-primary" type="submit">Send quote to buyer</button></form></details>` : '';
+  const statusLabel = { under_review: 'Under review', awaiting_match: 'Ops matching', live: 'Matched · accepting quotes', quotes_in: 'Quotes received', accepted: 'Trade opened', closed: 'Closed' }[item.status] || item.status;
   return `
     <article class="v2-rfq-card" data-role="${escapeHtml(item.role || 'buyer')}" data-status="${escapeHtml(item.status || 'open')}" data-qty="${Number(item.qty || 0)}" data-order="${Number(item.order || 0)}">
-      <div class="v2-rfq-top"><span class="v2-tag${soft}">${escapeHtml(roleText)}</span><span>${escapeHtml(item.daysLabel || '')}</span></div>
-      <h3>${escapeHtml(item.title || '')}</h3>
+      <div class="v2-rfq-top"><span class="v2-tag${soft}">${escapeHtml(roleText)}</span><span>${escapeHtml(statusLabel)}</span></div>
+      <h3>${escapeHtml(item.title || '')}${item.grade ? ` · ${escapeHtml(item.grade)}` : ''}</h3>
       <p>${escapeHtml(item.description || '')}</p>
       <div class="v2-meta"><span>${escapeHtml(item.locationLabel || '')}</span><strong>${Number(item.qty || 0)} MT</strong></div>
+      <div class="v2-meta"><span>${escapeHtml(item.incoterm || 'Terms pending')}</span><strong>${item.targetPrice ? `${escapeHtml(item.currency || 'USD')} ${Number(item.targetPrice).toLocaleString()} / MT` : 'Target price not listed'}</strong></div>
+      ${benchmark}
+      <p class="phase-rfq-buyer">Verified buyer · ${escapeHtml(item.destinationPort || item.destination || '')}</p>
+      ${quoteRows ? `<div class="phase-quote-list"><h4>Exporter quotes</h4>${quoteRows}</div>` : ''}
+      ${quoteForm}
     </article>
   `;
 }
@@ -554,9 +608,9 @@ function escapeHtml(str) {
 
 async function initMarketInsights() {
   const container = document.getElementById('marketInsights');
-  if (!container) return;
-
   const refreshBtn = document.getElementById('refreshInsightsBtn');
+  if (!container || !refreshBtn) return;
+
   const loadingEl = document.getElementById('insightsLoading');
   const contentEl = document.getElementById('insightsContent');
   const spinnerEl = document.getElementById('refreshSpinner');

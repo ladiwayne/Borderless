@@ -163,12 +163,22 @@ async function setupResearchResults() {
   };
 
   if (!requestId) {
-    setResearchMessage(document.querySelector('[data-research-page-message]'), 'Choose a request from your account or start a new search.');
+    heading.textContent = 'Choose a research request';
+    details.textContent = 'Open a request from your account, or start a new search.';
+    status.hidden = true;
+    document.querySelector('.research-step-track').hidden = true;
+    document.querySelector('[data-research-pending]').hidden = true;
+    document.querySelector('[data-research-results-content]').hidden = true;
+    setResearchMessage(document.querySelector('[data-research-page-message]'), 'Your request history is in Account. Start a search to create a new request.', 'pending');
     return;
   }
   try {
     const account = await researchJson('/api/account/me');
     if (!account.authenticated) {
+      heading.textContent = 'Sign in to view this request';
+      details.textContent = 'Research requests and company matches are private to your account.';
+      status.hidden = true;
+      document.querySelector('.research-step-track').hidden = true;
       setResearchMessage(document.querySelector('[data-research-page-message]'), 'Sign in to view this private request and its results.');
       document.querySelector('[data-research-pending]').hidden = true;
       return;
@@ -252,6 +262,11 @@ async function setupResearchResults() {
       document.querySelector('[data-research-pending]').hidden = false;
     }
   } catch (error) {
+    heading.textContent = 'Unable to open this request';
+    details.textContent = 'Check the request link or return to your account.';
+    status.hidden = true;
+    document.querySelector('.research-step-track').hidden = true;
+    document.querySelector('[data-research-pending]').hidden = true;
     setResearchMessage(document.querySelector('[data-research-page-message]'), error.message);
   }
 }

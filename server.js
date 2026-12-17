@@ -20,7 +20,7 @@ function getGeminiClient() {
 }
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIRECTORY = process.env.BORDERLESS_DATA_DIR || path.join(__dirname, '.borderless-data');
 const DATA_FILE = path.join(DATA_DIRECTORY, 'borderless-data.json');
 const SESSION_COOKIE = 'borderless_session';
@@ -59,10 +59,10 @@ const marketplaceProducts = [
 ];
 
 const rfqs = [
-  { id: 'r1', role: 'buyer', status: 'urgent', qty: 40, order: 1, title: 'White sesame seed, 40 MT, FOB Lagos', description: 'Need inspection certificate, moisture profile, and two shipment slots in August.', locationLabel: 'Destination: UAE', daysLabel: 'Urgent · 2 days left' },
-  { id: 'r2', role: 'exporter', status: 'open', qty: 15, order: 2, title: 'Looking for reefer logistics partner for avocado', description: 'Weekly cold-chain movement to Rotterdam, 15 MT average load.', locationLabel: 'Origin: Tanzania', daysLabel: 'Open · 5 days left' },
-  { id: 'r3', role: 'buyer', status: 'open', qty: 25, order: 3, title: 'Raw cashew kernel W240, 25 MT CIF Jeddah', description: 'Buyer requests lab test, broken ratio details, and sample timeline before final quote.', locationLabel: 'Destination: Saudi Arabia', daysLabel: 'Open · 4 days left' },
-  { id: 'r4', role: 'buyer', status: 'urgent', qty: 60, order: 4, title: 'Yellow maize feed grade, 60 MT, CFR Mombasa', description: 'Immediate supplier confirmation required with SGS report and packing details.', locationLabel: 'Destination: Kenya', daysLabel: 'Urgent · 24h left' }
+  { id: 'r1', buyerBusinessId: 'b13', buyerName: 'Dubai FoodLink Imports', role: 'buyer', status: 'live', isDemo: true, qty: 40, order: 1, title: 'White sesame seed, 40 MT, FOB Lagos', description: 'Need inspection certificate, moisture profile, and delivery in the requested window.', locationLabel: 'Nigeria → UAE', origin: 'Nigeria', destination: 'UAE', targetPrice: 740, currency: 'USD', incoterm: 'FOB', assignedSuppliers: [{ businessId: 'b3', name: 'Northstar Exporters', reason: 'Verified Nigerian exporter with sesame capacity.' }, { businessId: 'b22', name: 'Kaduna Sesame Cooperative', reason: 'Verified grower group with matching product and available volume.' }, { businessId: 'b23', name: 'Kano Grain Exporters', reason: 'Verified exporter with sesame lots and export documentation.' }], quotes: [], daysLabel: 'Pilot example · accepting matched exporter quotes' },
+  { id: 'r2', role: 'exporter', status: 'archived', qty: 15, order: 2, title: 'Looking for reefer logistics partner for avocado', description: 'Weekly cold-chain movement to Rotterdam, 15 MT average load.', locationLabel: 'Origin: Tanzania', daysLabel: 'Archived example' },
+  { id: 'r3', buyerBusinessId: 'b14', buyerName: 'Jeddah Meridian Foods', role: 'buyer', status: 'archived', qty: 25, order: 3, title: 'Raw cashew kernel W240, 25 MT CIF Jeddah', description: 'Buyer requests lab test, broken ratio details, and sample timeline before final quote.', locationLabel: 'Benin → Saudi Arabia', origin: 'Benin', destination: 'Saudi Arabia', targetPrice: 980, currency: 'USD', incoterm: 'CIF', quotes: [], daysLabel: 'Archived example' },
+  { id: 'r4', buyerBusinessId: 'b21', buyerName: 'Mombasa Milling Partners', role: 'buyer', status: 'archived', qty: 60, order: 4, title: 'Yellow maize feed grade, 60 MT, CFR Mombasa', description: 'Immediate supplier confirmation required with SGS report and packing details.', locationLabel: 'Tanzania → Kenya', origin: 'Tanzania', destination: 'Kenya', targetPrice: 560, currency: 'USD', incoterm: 'CFR', quotes: [], daysLabel: 'Archived example' }
 ];
 
 const feedPosts = [
@@ -150,25 +150,11 @@ const businesses = [
   { id: 'b19', name: 'Lome Food Processors', role: 'buyer', country: 'Togo', markets: ['Ghana', 'Benin', 'Nigeria'], categories: ['Maize', 'Cassava', 'Soybean'], verificationStatus: 'pending', yearEstablished: '2022', certifications: ['Documents under review'], description: 'Regional processor looking for dependable raw agricultural inputs.', productsListed: 0, rfqsCreated: 3, opportunities: 2 },
   { id: 'b20', name: 'Paris Cacao & Coffee House', role: 'buyer', country: 'France', markets: ['Cote d’Ivoire', 'Ghana', 'Ethiopia'], categories: ['Cocoa', 'Coffee'], verificationStatus: 'verified', yearEstablished: '2005', certifications: ['Rainforest Alliance buyer'], description: 'Specialty ingredient buyer with long-term African sourcing programs.', productsListed: 0, rfqsCreated: 6, opportunities: 5 },
   { id: 'b21', name: 'Mombasa Milling Partners', role: 'buyer', country: 'Kenya', markets: ['Tanzania', 'Uganda', 'Zambia'], categories: ['Maize', 'Wheat', 'Rice'], verificationStatus: 'verified', yearEstablished: '2014', certifications: ['KEBS registered'], description: 'Millers and food manufacturers sourcing staple grains for East African markets.', productsListed: 0, rfqsCreated: 5, opportunities: 4 },
+  { id: 'b22', name: 'Kaduna Sesame Cooperative', role: 'supplier', country: 'Nigeria', markets: ['UAE', 'India'], categories: ['Sesame'], verificationStatus: 'verified', yearEstablished: '2017', certifications: ['NEPC registered'], description: 'Northern Nigerian sesame grower group with consolidated export lots.', productsListed: 3, rfqsCreated: 0, opportunities: 0 },
+  { id: 'b23', name: 'Kano Grain Exporters', role: 'supplier', country: 'Nigeria', markets: ['UAE', 'Turkey'], categories: ['Sesame', 'Grains'], verificationStatus: 'verified', yearEstablished: '2015', certifications: ['Export licence on file'], description: 'Nigerian exporter of cleaned sesame and other grains with export documentation.', productsListed: 4, rfqsCreated: 0, opportunities: 0 },
 ];
 
-const opportunities = [
-  {
-    id: 'o1', title: 'Yellow maize feed grade, 60 MT', rfqId: 'r4', buyerId: 'b2', supplierId: 'b1', productId: 'p6',
-    status: 'matched', priority: 'high', nextAction: 'Verify supplier documents', value: 'USD 33,600', updatedAt: 'Today, 09:42',
-    messages: [{ id: 'm1', from: 'FreshHarvest Buyer Group', text: 'Please confirm SGS inspection and packing details.', time: 'Today, 09:42' }],
-  },
-  {
-    id: 'o2', title: 'White sesame seed, 40 MT, FOB Lagos', rfqId: 'r1', buyerId: 'b2', supplierId: 'b3', productId: 'p2',
-    status: 'rfq', priority: 'medium', nextAction: 'Review supplier response', value: 'USD 29,600', updatedAt: 'Yesterday, 16:18',
-    messages: [{ id: 'm2', from: 'Northstar Exporters', text: 'Our inspection certificate and moisture profile are ready to share.', time: 'Yesterday, 16:18' }],
-  },
-  {
-    id: 'o3', title: 'Hass avocado supply for Rotterdam', rfqId: 'r2', buyerId: 'b2', supplierId: 'b1', productId: 'p1',
-    status: 'sourcing', priority: 'low', nextAction: 'Borderless sourcing team to identify logistics partner', value: 'To be confirmed', updatedAt: 'Aug 18, 11:05',
-    messages: [],
-  },
-];
+const opportunities = [];
 
 const verificationQueue = [
   { id: 'v1', businessId: 'b2', requestedAt: 'Today, 08:14', reason: 'New buyer profile submitted for review' },
@@ -180,7 +166,7 @@ const users = [];
 function persistData() {
   fs.mkdirSync(DATA_DIRECTORY, { recursive: true });
   const temporaryFile = `${DATA_FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(temporaryFile, JSON.stringify({ users, researchRequests, researchIntroductions }, null, 2));
+  fs.writeFileSync(temporaryFile, JSON.stringify({ users, businesses, verificationQueue, researchRequests, researchIntroductions, rfqs, opportunities }, null, 2));
   fs.renameSync(temporaryFile, DATA_FILE);
 }
 
@@ -188,8 +174,38 @@ function loadPersistentData() {
   if (!fs.existsSync(DATA_FILE)) return;
   const stored = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
   if (Array.isArray(stored.users)) users.push(...stored.users);
+  if (Array.isArray(stored.businesses)) {
+    const seedBusinesses = new Map(businesses.map((business) => [business.id, business]));
+    const savedBusinesses = stored.businesses.map((business) => ({ ...(seedBusinesses.get(business.id) || {}), ...business }));
+    businesses.splice(0, businesses.length, ...savedBusinesses);
+  }
+  if (Array.isArray(stored.verificationQueue)) verificationQueue.splice(0, verificationQueue.length, ...stored.verificationQueue);
   if (Array.isArray(stored.researchRequests)) researchRequests.push(...stored.researchRequests);
   if (Array.isArray(stored.researchIntroductions)) researchIntroductions.push(...stored.researchIntroductions);
+  if (Array.isArray(stored.rfqs)) {
+    const seedRfqs = new Map(rfqs.map((rfq) => [rfq.id, rfq]));
+    const savedRfqs = stored.rfqs.map((rfq) => {
+      const seed = seedRfqs.get(rfq.id);
+      const merged = { ...(seed || {}), ...rfq };
+      if (merged.origin && merged.destination) merged.locationLabel = `${merged.origin} → ${merged.destination}`;
+      if (seed && ['open', 'urgent'].includes(merged.status)) {
+        merged.status = seed.status;
+        merged.assignedSuppliers = seed.assignedSuppliers;
+      } else if (!seed && merged.status === 'open') {
+        merged.status = 'under_review';
+      }
+      return merged;
+    });
+    rfqs.splice(0, rfqs.length, ...savedRfqs);
+  }
+  if (Array.isArray(stored.opportunities)) {
+    const legacyTradeStatuses = { matched: 'quote_accepted', rfq: 'quote_accepted', qualified: 'contracting', shipped: 'in_transit', sourcing: 'matching', closed: 'cancelled' };
+    const savedOpportunities = stored.opportunities.filter((opportunity) => !['o1', 'o2', 'o3'].includes(opportunity.id)).map((opportunity) => ({
+      ...opportunity,
+      status: legacyTradeStatuses[opportunity.status] || opportunity.status,
+    }));
+    opportunities.splice(0, opportunities.length, ...savedOpportunities);
+  }
 }
 
 function createPasswordHash(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -336,7 +352,7 @@ app.get('/api/marketplace', (_req, res) => {
 });
 
 app.get('/api/rfqs', (_req, res) => {
-  res.json({ items: rfqs });
+  res.json({ items: rfqs.filter((rfq) => ['live', 'quotes_in', 'accepted'].includes(rfq.status)) });
 });
 
 let cachedMarketInsights = null;
@@ -810,15 +826,23 @@ app.get('/api/businesses', (req, res) => {
 app.post('/api/businesses', (req, res) => {
   const payload = req.body || {};
   if (!payload.name || !payload.role || !payload.country) return res.status(400).json({ error: 'Business name, role, and country are required.' });
+  if (!['buyer', 'supplier'].includes(payload.role)) return res.status(400).json({ error: 'Choose buyer or supplier/exporter as your company role.' });
   const business = {
     id: `b${Date.now()}`, name: String(payload.name), role: String(payload.role), country: String(payload.country),
     markets: String(payload.markets || '').split(',').map((item) => item.trim()).filter(Boolean),
     categories: String(payload.categories || '').split(',').map((item) => item.trim()).filter(Boolean),
+    registrationNumber: String(payload.registrationNumber || '').trim(),
+    exportRegistration: String(payload.exportRegistration || '').trim(),
+    warehouseLocation: String(payload.warehouseLocation || '').trim(),
+    monthlyCapacity: String(payload.monthlyCapacity || '').trim(),
+    pastExportMarkets: String(payload.pastExportMarkets || '').split(',').map((item) => item.trim()).filter(Boolean),
+    verificationChecklist: { cacRegistration: false, exportRegistration: false, warehouseVisit: false, references: false, documentsSeen: false },
     verificationStatus: 'pending', yearEstablished: String(payload.yearEstablished || ''), certifications: [],
     description: String(payload.description || ''), productsListed: 0, rfqsCreated: 0, opportunities: 0,
   };
   businesses.unshift(business);
   verificationQueue.unshift({ id: `v${Date.now()}`, businessId: business.id, requestedAt: 'Just now', reason: 'New business submitted for verification' });
+  persistData();
   res.status(201).json({ item: business });
 });
 
@@ -839,10 +863,148 @@ app.post('/api/marketplace', (req, res) => {
 
 app.post('/api/rfqs', (req, res) => {
   const payload = req.body || {};
-  if (!payload.title || !payload.qty || !payload.destination) return res.status(400).json({ error: 'Requirement, quantity, and destination are required.' });
-  const rfq = { id: `r${Date.now()}`, role: 'buyer', status: 'open', qty: Number(payload.qty), order: 0, title: String(payload.title), description: String(payload.description || 'Specifications to be confirmed.'), locationLabel: `Destination: ${payload.destination}`, daysLabel: payload.deadline ? `Open · ${payload.deadline}` : 'Open · 7 days left' };
+  const qty = Number(payload.qty);
+  const targetPrice = Number(payload.targetPrice);
+  if (!payload.title || !Number.isFinite(qty) || qty <= 0 || !payload.origin || !payload.destination || !Number.isFinite(targetPrice) || targetPrice <= 0) {
+    return res.status(400).json({ error: 'Product, positive quantity, origin, destination, and positive target price are required.' });
+  }
+  const buyer = businesses.find((business) => business.id === payload.buyerBusinessId && business.role === 'buyer' && business.verificationStatus === 'verified');
+  if (!buyer) return res.status(403).json({ error: 'A verified buyer business is required to publish an RFQ.' });
+  const currency = ['USD', 'EUR', 'AED', 'NGN'].includes(payload.currency) ? payload.currency : 'USD';
+  const incoterm = ['FOB', 'CFR', 'CIF', 'FCA', 'EXW'].includes(payload.incoterm) ? payload.incoterm : 'FOB';
+  const rfq = {
+    id: `r${Date.now()}`, buyerBusinessId: buyer.id, buyerName: buyer.name, role: 'buyer', status: 'under_review',
+    qty, order: 0, title: String(payload.title).trim(), origin: String(payload.origin).trim(), destination: String(payload.destination).trim(),
+    grade: String(payload.grade || '').trim(), destinationPort: String(payload.destinationPort || '').trim(), packaging: String(payload.packaging || '').trim(),
+    targetPrice, currency, incoterm, deliveryWindow: String(payload.deliveryWindow || payload.deadline || '').trim(),
+    description: String(payload.description || 'Specifications to be confirmed.'),
+    locationLabel: `${String(payload.origin).trim()} → ${String(payload.destination).trim()}`,
+    daysLabel: payload.deliveryWindow || payload.deadline ? `Review · ${String(payload.deliveryWindow || payload.deadline).trim()}` : 'Under Borderless review',
+    assignedSuppliers: [], quotes: [], events: [{ type: 'request_submitted', actor: 'Buyer', note: 'Request submitted for Borderless review.', at: new Date().toISOString() }],
+  };
   rfqs.unshift(rfq);
+  persistData();
   res.status(201).json({ item: rfq });
+});
+
+app.post('/api/admin/rfqs/:id/review', (req, res) => {
+  if (!requireLocalAdmin(req, res)) return;
+  const rfq = rfqs.find((item) => item.id === req.params.id);
+  const decision = req.body?.decision;
+  if (!rfq) return res.status(404).json({ error: 'Request not found.' });
+  if (rfq.status !== 'under_review' || !['approve', 'reject'].includes(decision)) return res.status(409).json({ error: 'This request is not awaiting review.' });
+  const note = String(req.body?.note || '').trim();
+  if (decision === 'reject' && !note) return res.status(400).json({ error: 'Add a reason before returning a request to the buyer.' });
+  const benchmarkAmount = Number(req.body?.priceBenchmark);
+  if (req.body?.priceBenchmark && (!Number.isFinite(benchmarkAmount) || benchmarkAmount <= 0)) return res.status(400).json({ error: 'Enter a positive benchmark price per metric ton.' });
+  if (req.body?.priceBenchmark) {
+    rfq.priceBenchmark = {
+      amount: benchmarkAmount,
+      currency: ['USD', 'EUR', 'AED', 'NGN'].includes(req.body?.benchmarkCurrency) ? req.body.benchmarkCurrency : rfq.currency,
+      source: String(req.body?.benchmarkSource || 'Public data').trim(),
+      addedBy: 'Borderless ops',
+    };
+  }
+  rfq.status = decision === 'approve' ? 'awaiting_match' : 'closed';
+  rfq.reviewNote = note;
+  rfq.events = rfq.events || [];
+  rfq.events.push({ type: decision === 'approve' ? 'request_approved' : 'request_returned', actor: 'Borderless ops', note: note || 'Request is ready for manual supplier matching.', at: new Date().toISOString() });
+  persistData();
+  res.json({ item: rfq });
+});
+
+app.post('/api/admin/rfqs/:id/match', (req, res) => {
+  if (!requireLocalAdmin(req, res)) return;
+  const rfq = rfqs.find((item) => item.id === req.params.id);
+  if (!rfq) return res.status(404).json({ error: 'Request not found.' });
+  if (rfq.status !== 'awaiting_match') return res.status(409).json({ error: 'Approve the request before matching exporters.' });
+  const supplierIds = [...new Set(Array.isArray(req.body?.supplierIds) ? req.body.supplierIds : [])];
+  const reason = String(req.body?.reason || '').trim();
+  if (supplierIds.length < 3 || supplierIds.length > 5 || !reason) return res.status(400).json({ error: 'Select 3 to 5 exporters and record why they were chosen.' });
+  const suppliers = supplierIds.map((id) => businesses.find((business) => business.id === id && business.role === 'supplier' && business.verificationStatus === 'verified'));
+  if (suppliers.some((supplier) => !supplier)) return res.status(400).json({ error: 'Only verified exporters can be matched.' });
+  rfq.assignedSuppliers = suppliers.map((supplier) => ({ businessId: supplier.id, name: supplier.name, reason, sentAt: new Date().toISOString() }));
+  rfq.status = 'live';
+  rfq.matchingReason = reason;
+  rfq.daysLabel = 'Live · accepting matched exporter quotes';
+  rfq.events = rfq.events || [];
+  rfq.events.push({ type: 'suppliers_matched', actor: 'Borderless ops', note: `Sent to ${suppliers.length} verified exporter${suppliers.length === 1 ? '' : 's'}. ${reason}`, at: new Date().toISOString() });
+  persistData();
+  res.json({ item: rfq });
+});
+
+app.post('/api/rfqs/:id/quotes', (req, res) => {
+  const rfq = rfqs.find((item) => item.id === req.params.id);
+  if (!rfq) return res.status(404).json({ error: 'RFQ not found.' });
+  const buyer = businesses.find((business) => business.id === rfq.buyerBusinessId && business.role === 'buyer' && business.verificationStatus === 'verified');
+  if (!buyer) return res.status(403).json({ error: 'A verified buyer request is required before exporters can quote.' });
+  if (!['live', 'quotes_in'].includes(rfq.status)) return res.status(409).json({ error: 'This request is not accepting quotes.' });
+  const supplier = businesses.find((business) => business.id === req.body?.supplierBusinessId && business.role === 'supplier' && business.verificationStatus === 'verified');
+  if (!supplier) return res.status(403).json({ error: 'A verified exporter business is required to submit a quote.' });
+  if (!(rfq.assignedSuppliers || []).some((assignment) => assignment.businessId === supplier.id)) return res.status(403).json({ error: 'Borderless ops must match your business to this request before you can quote.' });
+  const price = Number(req.body?.price);
+  const qty = Number(req.body?.qty);
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(qty) || qty <= 0 || !String(req.body?.readyDate || '').trim() || !String(req.body?.validUntil || '').trim()) {
+    return res.status(400).json({ error: 'A positive price and volume, cargo-ready date, and quote-valid-until date are required.' });
+  }
+  const quote = {
+    id: `q${Date.now()}`, supplierBusinessId: supplier.id, supplierName: supplier.name,
+    price, currency: ['USD', 'EUR', 'AED', 'NGN'].includes(req.body?.currency) ? req.body.currency : rfq.currency,
+    incoterm: ['FOB', 'CFR', 'CIF', 'FCA', 'EXW'].includes(req.body?.incoterm) ? req.body.incoterm : rfq.incoterm,
+    qty, leadTime: String(req.body?.leadTime || '').trim(), readyDate: String(req.body?.readyDate || '').trim(),
+    validUntil: String(req.body?.validUntil || '').trim(), notes: String(req.body?.notes || '').trim(),
+    serviceRequests: req.body?.requestFreight === 'true' ? ['logistics'] : [],
+    status: 'submitted', createdAt: new Date().toISOString(),
+  };
+  rfq.quotes = Array.isArray(rfq.quotes) ? rfq.quotes : [];
+  rfq.quotes.unshift(quote);
+  rfq.status = 'quotes_in';
+  rfq.events = rfq.events || [];
+  rfq.events.push({ type: 'quote_received', actor: 'Verified exporter', note: `${supplier.name} submitted a quote.`, at: quote.createdAt });
+  persistData();
+  res.status(201).json({ item: quote });
+});
+
+app.post('/api/rfqs/:id/quotes/:quoteId/accept', (req, res) => {
+  const rfq = rfqs.find((item) => item.id === req.params.id);
+  const quote = rfq?.quotes?.find((item) => item.id === req.params.quoteId);
+  if (!rfq || !quote) return res.status(404).json({ error: 'RFQ or quote not found.' });
+  const buyer = businesses.find((business) => business.id === rfq.buyerBusinessId && business.verificationStatus === 'verified');
+  const supplier = businesses.find((business) => business.id === quote.supplierBusinessId && business.verificationStatus === 'verified');
+  if (!buyer || !supplier) return res.status(409).json({ error: 'Both businesses must remain verified to accept a quote.' });
+  if (!['live', 'quotes_in'].includes(rfq.status) || quote.status !== 'submitted') return res.status(409).json({ error: 'This request or quote has already been resolved.' });
+  quote.status = 'accepted';
+  rfq.quotes.filter((item) => item.id !== quote.id && item.status === 'submitted').forEach((item) => { item.status = 'not_selected'; });
+  rfq.status = 'accepted';
+  const opportunity = {
+    id: `o${Date.now()}`, title: `${rfq.title}, ${quote.qty} MT`, rfqId: rfq.id,
+    buyerId: buyer.id, supplierId: supplier.id, status: 'quote_accepted', priority: 'medium',
+    nextAction: 'Borderless ops: agree contract terms and book the inspection',
+    value: `${quote.currency} ${(quote.price * quote.qty).toLocaleString()}`,
+    updatedAt: 'Just now', quoteId: quote.id,
+    messages: [{ id: `m${Date.now()}`, from: 'Borderless', text: `${supplier.name}'s quote was accepted at ${quote.currency} ${quote.price.toLocaleString()} / MT for ${quote.qty} MT.`, time: 'Just now' }],
+    events: [{ type: 'quote_accepted', actor: 'Buyer', note: `${supplier.name}'s quote was accepted.`, at: new Date().toISOString() }],
+    milestones: [
+      { id: 'quote_accepted', label: 'Quote accepted', owner: 'Buyer', status: 'complete' },
+      { id: 'contract', label: 'Contract and payment terms', owner: 'Buyer + exporter', status: 'pending' },
+      { id: 'inspection', label: 'Pre-shipment inspection', owner: 'Borderless ops + lab', status: 'pending' },
+      { id: 'cargo', label: 'Cargo ready', owner: 'Exporter', status: 'pending' },
+      { id: 'departure', label: 'Shipment departed', owner: 'Freight partner', status: 'pending' },
+      { id: 'arrival', label: 'Arrived at destination', owner: 'Freight partner', status: 'pending' },
+      { id: 'delivery', label: 'Delivery confirmed', owner: 'Buyer', status: 'pending' },
+      { id: 'settlement', label: 'Payment settled with partner', owner: 'Buyer + licensed partner', status: 'pending' },
+    ],
+    qualityResult: 'pending',
+    services: [
+      { type: 'logistics', name: 'Logistics & fulfilment', status: quote.serviceRequests.includes('logistics') ? 'requested' : 'not_requested', requestedBy: quote.serviceRequests.includes('logistics') ? 'Exporter' : '', provider: '', partnerQuote: '', feeEarned: '' },
+      { type: 'quality', name: 'Inspection & lab testing', status: 'not_requested', provider: '', partnerQuote: '', feeEarned: '' },
+      { type: 'payment', name: 'Payments & finance referral', status: 'not_requested', provider: '', partnerQuote: '', feeEarned: '' },
+      { type: 'intelligence', name: 'Market snapshot', status: 'not_requested', provider: 'Borderless ops', partnerQuote: '', feeEarned: '' },
+    ],
+  };
+  opportunities.unshift(opportunity);
+  persistData();
+  res.status(201).json({ item: opportunity });
 });
 
 app.post('/api/businesses/:id/verification', (req, res) => {
@@ -862,19 +1024,155 @@ app.get('/api/opportunities', (_req, res) => {
 app.get('/api/opportunities/:id', (req, res) => {
   const opportunity = opportunities.find((item) => item.id === req.params.id);
   if (!opportunity) return res.status(404).json({ error: 'Opportunity not found.' });
+  const savedMilestones = Array.isArray(opportunity.milestones) ? opportunity.milestones : [];
+  const legacyMilestoneIds = { inspection: 'quality', departure: 'departure', arrival: 'arrival', settlement: 'settlement' };
+  opportunity.milestones = createTradeMilestones().map((milestone) => {
+    const saved = savedMilestones.find((item) => item.id === milestone.id)
+      || (legacyMilestoneIds[milestone.id] ? savedMilestones.find((item) => item.id === legacyMilestoneIds[milestone.id]) : null);
+    return { ...milestone, ...(saved ? { status: saved.status } : {}) };
+  });
+  const savedServices = Array.isArray(opportunity.services) ? opportunity.services : [];
+  const legacyServiceNames = { logistics: 'logistics', quality: 'quality', payment: 'payments', intelligence: 'intelligence' };
+  opportunity.services = createTradeServices().map((service) => {
+    const saved = savedServices.find((item) => item.type === service.type)
+      || savedServices.find((item) => String(item.name || '').toLowerCase().includes(legacyServiceNames[service.type]));
+    const status = { not_selected: 'not_requested', booked: 'accepted', complete: 'delivered' }[saved?.status] || saved?.status;
+    return { ...service, ...(saved || {}), type: service.type, name: service.name, ...(['not_requested', 'requested', 'quoted', 'accepted', 'delivered'].includes(status) ? { status } : {}) };
+  });
+  if (!opportunity.qualityResult) opportunity.qualityResult = 'pending';
   const buyer = businesses.find((business) => business.id === opportunity.buyerId);
   const supplier = businesses.find((business) => business.id === opportunity.supplierId);
-  res.json({ item: { ...opportunity, buyer, supplier } });
+  const rfq = rfqs.find((item) => item.id === opportunity.rfqId);
+  const quote = rfq?.quotes?.find((item) => item.id === opportunity.quoteId);
+  res.json({ item: { ...opportunity, buyer, supplier, rfq, quote } });
 });
+
+function createTradeMilestones() {
+  return [
+    { id: 'quote_accepted', label: 'Quote accepted', owner: 'Buyer', status: 'complete' },
+    { id: 'contract', label: 'Contract and payment terms', owner: 'Buyer + exporter', status: 'pending' },
+    { id: 'inspection', label: 'Pre-shipment inspection', owner: 'Borderless ops + lab', status: 'pending' },
+    { id: 'cargo', label: 'Cargo ready', owner: 'Exporter', status: 'pending' },
+    { id: 'departure', label: 'Shipment departed', owner: 'Freight partner', status: 'pending' },
+    { id: 'arrival', label: 'Arrived at destination', owner: 'Freight partner', status: 'pending' },
+    { id: 'delivery', label: 'Delivery confirmed', owner: 'Buyer', status: 'pending' },
+    { id: 'settlement', label: 'Payment settled with partner', owner: 'Buyer + licensed partner', status: 'pending' },
+  ];
+}
+
+function createTradeServices() {
+  return [
+    { type: 'logistics', name: 'Logistics & fulfilment', status: 'not_requested', requestedBy: '', provider: '', partnerQuote: '', feeEarned: '' },
+    { type: 'quality', name: 'Inspection & lab testing', status: 'not_requested', provider: '', partnerQuote: '', feeEarned: '' },
+    { type: 'payment', name: 'Payments & finance referral', status: 'not_requested', provider: '', partnerQuote: '', feeEarned: '' },
+    { type: 'intelligence', name: 'Market snapshot', status: 'not_requested', provider: 'Borderless ops', partnerQuote: '', feeEarned: '' },
+  ];
+}
 
 app.post('/api/opportunities/:id/status', (req, res) => {
   const opportunity = opportunities.find((item) => item.id === req.params.id);
-  const allowedStatuses = ['new', 'sourcing', 'matched', 'verified', 'introduced', 'rfq', 'negotiation', 'qualified', 'closed'];
+  const allowedStatuses = ['quote_accepted', 'contracting', 'inspection', 'cargo_ready', 'in_transit', 'arrived', 'delivered', 'settled', 'matching', 'cancelled'];
   if (!opportunity) return res.status(404).json({ error: 'Opportunity not found.' });
   if (!allowedStatuses.includes(req.body?.status)) return res.status(400).json({ error: 'Invalid opportunity status.' });
+  const previousStatus = opportunity.status;
+  const reason = String(req.body?.reason || '').trim();
+  const stageOrder = allowedStatuses.slice(0, 8);
+  if ((req.body.status === 'matching' || req.body.status === 'cancelled' || stageOrder.indexOf(req.body.status) < stageOrder.indexOf(previousStatus)) && !reason) {
+    return res.status(400).json({ error: 'Add a reason when returning a trade to matching or cancelling it.' });
+  }
   opportunity.status = req.body.status;
   opportunity.updatedAt = 'Just now';
-  opportunity.nextAction = req.body.nextAction || 'Review next action';
+  const nextActions = {
+    quote_accepted: 'Borderless ops: agree contract terms and book inspection',
+    contracting: 'Buyer and exporter: confirm contract and payment terms',
+    inspection: 'Borderless ops: coordinate the partner lab inspection',
+    cargo_ready: 'Exporter: prepare cargo and export documents',
+    in_transit: 'Freight partner: update shipment movement',
+    arrived: 'Buyer: confirm destination receipt',
+    delivered: 'Buyer and licensed payment partner: settle directly',
+    settled: 'Borderless ops: close the trade record',
+    matching: 'Borderless ops: resume supplier matching after inspection failure',
+    cancelled: 'Borderless ops: record closed trade',
+  };
+  opportunity.nextAction = req.body.nextAction || nextActions[opportunity.status];
+  opportunity.events = opportunity.events || [];
+  opportunity.events.push({ type: 'stage_changed', actor: 'Borderless ops', note: `${previousStatus} → ${opportunity.status}${reason ? `: ${reason}` : ''}`, at: new Date().toISOString() });
+  if (opportunity.status === 'matching') {
+    const rfq = rfqs.find((item) => item.id === opportunity.rfqId);
+    if (rfq) {
+      rfq.status = 'live';
+      const acceptedQuote = rfq.quotes?.find((quote) => quote.id === opportunity.quoteId);
+      if (acceptedQuote) acceptedQuote.status = 'quality_failed';
+      rfq.events = rfq.events || [];
+      rfq.events.push({ type: 'request_reopened', actor: 'Borderless ops', note: reason || 'Trade returned to matching.', at: new Date().toISOString() });
+    }
+  }
+  persistData();
+  res.json({ item: opportunity });
+});
+
+app.patch('/api/opportunities/:id/execution', (req, res) => {
+  const opportunity = opportunities.find((item) => item.id === req.params.id);
+  if (!opportunity) return res.status(404).json({ error: 'Opportunity not found.' });
+  if (!Array.isArray(opportunity.services)) opportunity.services = createTradeServices();
+  if (!Array.isArray(opportunity.milestones)) opportunity.milestones = createTradeMilestones();
+  const serviceStatuses = ['not_requested', 'requested', 'quoted', 'accepted', 'delivered'];
+  const milestoneStatuses = ['pending', 'in_progress', 'complete'];
+  if (req.body?.qualityResult === 'failed' && (opportunity.qualityResult !== 'failed') && !String(req.body.qualityNote || '').trim()) {
+    return res.status(400).json({ error: 'Add the inspection findings before returning the trade to matching.' });
+  }
+  if (Array.isArray(req.body?.services)) {
+    for (const update of req.body.services) {
+      const service = opportunity.services?.find((item) => item.name === update.name);
+      if (!service || !serviceStatuses.includes(update.status)) return res.status(400).json({ error: 'Invalid trade service update.' });
+      const previousStatus = service.status;
+      service.status = update.status;
+      service.provider = String(update.provider || '').trim();
+      service.partnerQuote = String(update.partnerQuote || '').trim();
+      service.feeEarned = String(update.feeEarned || '').trim();
+      service.requestedBy = String(update.requestedBy || service.requestedBy || '').trim();
+      if (previousStatus !== service.status) {
+        opportunity.events = opportunity.events || [];
+        opportunity.events.push({ type: 'service_updated', actor: 'Borderless ops', note: `${service.name}: ${previousStatus} → ${service.status}${service.provider ? ` with ${service.provider}` : ''}`, at: new Date().toISOString() });
+      }
+    }
+  }
+  if (Array.isArray(req.body?.milestones)) {
+    for (const update of req.body.milestones) {
+      const milestone = opportunity.milestones?.find((item) => item.id === update.id);
+      if (!milestone || !milestoneStatuses.includes(update.status)) return res.status(400).json({ error: 'Invalid shipment milestone update.' });
+      const previousStatus = milestone.status;
+      milestone.status = update.status;
+      milestone.updatedAt = 'Just now';
+      if (previousStatus !== milestone.status) {
+        opportunity.events = opportunity.events || [];
+        opportunity.events.push({ type: 'milestone_updated', actor: 'Borderless ops', note: `${milestone.label}: ${previousStatus} → ${milestone.status}`, at: new Date().toISOString() });
+      }
+    }
+  }
+  if (req.body?.qualityResult && ['pending', 'passed', 'failed'].includes(req.body.qualityResult)) {
+    const previousResult = opportunity.qualityResult || 'pending';
+    opportunity.qualityResult = req.body.qualityResult;
+    if (previousResult !== opportunity.qualityResult) {
+      const note = String(req.body.qualityNote || '').trim();
+      opportunity.events = opportunity.events || [];
+      opportunity.events.push({ type: 'quality_result', actor: 'Borderless ops', note: `Inspection ${opportunity.qualityResult}${note ? `: ${note}` : ''}`, at: new Date().toISOString() });
+      if (opportunity.qualityResult === 'failed') {
+        opportunity.status = 'matching';
+        opportunity.nextAction = 'Borderless ops: return to matching after failed inspection';
+        const rfq = rfqs.find((item) => item.id === opportunity.rfqId);
+        if (rfq) {
+          rfq.status = 'live';
+          const acceptedQuote = rfq.quotes?.find((quote) => quote.id === opportunity.quoteId);
+          if (acceptedQuote) acceptedQuote.status = 'quality_failed';
+          rfq.events = rfq.events || [];
+          rfq.events.push({ type: 'request_reopened', actor: 'Borderless ops', note: note || 'Inspection failed; request returned to matching.', at: new Date().toISOString() });
+        }
+      }
+    }
+  }
+  opportunity.updatedAt = 'Just now';
+  persistData();
   res.json({ item: opportunity });
 });
 
@@ -886,13 +1184,31 @@ app.post('/api/opportunities/:id/messages', (req, res) => {
   const message = { id: `m${Date.now()}`, from: 'Borderless sourcing team', text, time: 'Just now' };
   opportunity.messages.push(message);
   opportunity.updatedAt = 'Just now';
+  persistData();
   res.status(201).json({ item: message, opportunity });
 });
 
 app.get('/api/dashboard', (_req, res) => {
-  const verifiedBusinesses = businesses.filter((business) => business.verificationStatus === 'verified').length;
+  const verifiedSuppliers = businesses.filter((business) => business.role === 'supplier' && business.verificationStatus === 'verified').length;
+  const publishedRequests = rfqs.filter((rfq) => rfq.role === 'buyer' && ['live', 'quotes_in', 'accepted'].includes(rfq.status));
+  const quoteCount = publishedRequests.reduce((total, rfq) => total + (rfq.quotes || []).length, 0);
+  const shippedOpportunities = opportunities.filter((opportunity) => ['in_transit', 'arrived', 'delivered', 'settled'].includes(opportunity.status));
+  const tonnesShipped = shippedOpportunities.reduce((total, opportunity) => {
+    const rfq = rfqs.find((item) => item.id === opportunity.rfqId);
+    const quote = rfq?.quotes?.find((item) => item.id === opportunity.quoteId);
+    return total + Number(quote?.qty || 0);
+  }, 0);
+  const acceptedServices = opportunities.reduce((total, opportunity) => total + (opportunity.services || []).filter((service) => ['accepted', 'delivered'].includes(service.status)).length, 0);
   res.json({
-    stats: { verifiedBusinesses, activeBuyers: 1, activeSuppliers: 2, qualifiedOpportunities: 1, openRfqs: rfqs.length, responseRate: '68%' },
+    stats: {
+      verifiedSuppliers,
+      verifiedBuyerRequests: publishedRequests.length,
+      quotesPerRequest: (quoteCount / Math.max(publishedRequests.length, 1)).toFixed(1),
+      acceptedQuotes: opportunities.length,
+      shippedTrades: shippedOpportunities.length,
+      tonnesShipped,
+      servicesPerTrade: (acceptedServices / Math.max(opportunities.length, 1)).toFixed(1),
+    },
     opportunities: opportunities.slice(0, 3),
     latestProducts: marketplaceProducts.slice(0, 3),
     latestRfqs: rfqs.slice(0, 3),
@@ -956,8 +1272,23 @@ app.post('/api/simulation/:id/message', (req, res) => {
 
 app.get('/api/admin/overview', (_req, res) => {
   if (!requireLocalAdmin(_req, res)) return;
+  const requestQueue = rfqs.filter((rfq) => ['under_review', 'awaiting_match', 'live', 'quotes_in'].includes(rfq.status)).map((rfq) => ({
+    ...rfq,
+    buyer: businesses.find((business) => business.id === rfq.buyerBusinessId),
+    matchedSuppliers: (rfq.assignedSuppliers || []).map((assignment) => ({ ...assignment, business: businesses.find((business) => business.id === assignment.businessId) })),
+  }));
   res.json({
-    stats: { businesses: businesses.length, verified: businesses.filter((item) => item.verificationStatus === 'verified').length, pending: verificationQueue.length, opportunities: opportunities.length, rfqs: rfqs.length },
+    stats: {
+      businesses: businesses.length,
+      verified: businesses.filter((item) => item.role === 'supplier' && item.verificationStatus === 'verified').length,
+      pending: verificationQueue.length,
+      opportunities: opportunities.length,
+      rfqs: requestQueue.length,
+      underReview: requestQueue.filter((rfq) => rfq.status === 'under_review').length,
+      awaitingMatch: requestQueue.filter((rfq) => rfq.status === 'awaiting_match').length,
+    },
+    requestQueue,
+    verifiedSuppliers: businesses.filter((business) => business.role === 'supplier' && business.verificationStatus === 'verified'),
     verificationQueue: verificationQueue.map((entry) => ({ ...entry, business: businesses.find((business) => business.id === entry.businessId) })),
     researchQueue: researchRequests.filter((request) => ['researching', 'review'].includes(request.status)).map((request) => ({ ...request, requester: users.find((user) => user.id === request.userId) ? { name: users.find((user) => user.id === request.userId).name, email: users.find((user) => user.id === request.userId).email } : null })),
     introductionQueue: researchIntroductions.filter((item) => item.status === 'pending' || item.status === 'reviewing').map((item) => ({
@@ -977,8 +1308,26 @@ app.post('/api/admin/verifications/:id', (req, res) => {
   const business = businesses.find((item) => item.id === entry.businessId);
   const decision = req.body?.decision;
   if (!business || !['verified', 'rejected'].includes(decision)) return res.status(400).json({ error: 'Invalid verification decision.' });
+  const checklist = business.verificationChecklist || {};
+  if (decision === 'verified' && !['cacRegistration', 'exportRegistration', 'warehouseVisit', 'references', 'documentsSeen'].every((key) => checklist[key] === true)) {
+    return res.status(409).json({ error: 'Complete every company verification check before approving.' });
+  }
   business.verificationStatus = decision;
   verificationQueue.splice(entryIndex, 1);
+  persistData();
+  res.json({ item: business });
+});
+
+app.patch('/api/admin/businesses/:id/verification-checklist', (req, res) => {
+  if (!requireLocalAdmin(req, res)) return;
+  const business = businesses.find((item) => item.id === req.params.id);
+  const allowedChecks = ['cacRegistration', 'exportRegistration', 'warehouseVisit', 'references', 'documentsSeen'];
+  const check = req.body?.check;
+  if (!business) return res.status(404).json({ error: 'Company not found.' });
+  if (!allowedChecks.includes(check) || typeof req.body?.complete !== 'boolean') return res.status(400).json({ error: 'Choose a valid company verification check.' });
+  business.verificationChecklist = { cacRegistration: false, exportRegistration: false, warehouseVisit: false, references: false, documentsSeen: false, ...(business.verificationChecklist || {}) };
+  business.verificationChecklist[check] = req.body.complete;
+  persistData();
   res.json({ item: business });
 });
 

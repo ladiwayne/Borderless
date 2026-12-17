@@ -15,33 +15,29 @@
         <a href="index.html" class="hubx-logo"><span class="home-logo-mark">B</span>Borderless</a>
         <button class="hubx-mobile-toggle" type="button" data-nav-toggle="mobileMenuRfqs">Menu</button>
         <nav class="hubx-nav-links">
-          <a href="index.html">Explore</a>
-          <a href="companies.html">Companies</a>
-          <a href="rfqs.html" class="active">RFQs</a>
-          <a href="sourcing-hub.html">Sourcing Hub</a>
-          <a href="opportunities.html">Opportunities</a>
+          <a href="rfqs.html" class="active">Buyer requests</a>
+          <a href="opportunities.html">Trade tracker</a>
+          <a href="admin.html">Operations</a>
         </nav>
         <div class="hubx-nav-actions">
-          <a href="dashboard.html" class="hubx-link">Workspace</a>
-          <a href="onboarding.html" class="hubx-cta">Start trading</a>
+          <a href="account.html" class="hubx-link">Sign in</a>
+          <a href="onboarding.html?role=buyer" class="hubx-cta">Register as buyer</a>
         </div>
       </div>
       <div id="mobileMenuRfqs" class="hubx-mobile-menu">
-        <a href="index.html">Explore</a>
-        <a href="companies.html">Companies</a>
-        <a href="rfqs.html">RFQs</a>
-        <a href="sourcing-hub.html">Sourcing Hub</a>
-        <a href="opportunities.html">Opportunities</a>
-        <a href="dashboard.html">Workspace</a>
-        <a href="onboarding.html">Start trading</a>
+        <a href="rfqs.html">Buyer requests</a>
+        <a href="opportunities.html">Trade tracker</a>
+        <a href="admin.html">Operations</a>
+        <a href="account.html">Sign in</a>
+        <a href="onboarding.html?role=buyer">Register as buyer</a>
       </div>
     </header>
 
     <div class="hubx-sub-nav">
       <div class="hubx-nav-inner hubx-sub-nav-inner">
-        <a href="sourcing-hub.html">Sourcing Hub</a>
-        <a href="index.html">Marketplace</a>
-        <a href="rfqs.html" class="active">RFQs</a>
+        <a href="rfqs.html#request">Post a request</a>
+        <a href="rfqs.html" class="active">Live matched requests</a>
+        <a href="opportunities.html">Trade tracker</a>
       </div>
     </div>
 
@@ -49,16 +45,35 @@
         <section class="v2-hero v2-hero-tight">
           <div>
             <p class="v2-kicker">Buyer Requests</p>
-            <h1>Structured RFQ board for high-intent buying needs.</h1>
-            <p class="v2-lead">Track incoming requests by urgency, destination, and timeline. Exporters can respond with quotes immediately.</p>
+            <h1>Verified demand.<br />Tracked delivery.</h1>
+            <p class="v2-lead">Compare verified exporter quotes, then keep quality checks, partner services, and shipment milestones on one trade record.</p>
           </div>
           <div class="v2-hero-metric">
-            <strong>312</strong>
-            <span>open RFQs across 16 markets</span>
+            <strong>RFQ → Trade</strong>
+            <span>Quote, quality, shipment, settlement</span>
           </div>
         </section>
 
-        <section class="phase-inline-action-panel"><div><p class="phase-kicker">Buyer requirement</p><h2>Need help finding supply?</h2><p>Publish a structured request and let the network respond.</p></div><form class="phase-rfq-form" data-rfq-creation-form><input name="title" required placeholder="What do you need? (ex: White sesame seed)" /><input name="qty" required type="number" placeholder="Quantity MT" /><input name="destination" required placeholder="Destination" /><input name="deadline" placeholder="Response timing" /><textarea name="description" placeholder="Specifications and commercial requirements"></textarea><button class="phase-button phase-button-primary" type="submit">Publish RFQ <span>↗</span></button></form><div class="phase-success" data-phase-success></div><div class="phase-error" data-phase-error></div></section>
+        <section class="phase-inline-action-panel" id="request">
+          <div><p class="phase-kicker">Buyer request</p><h2>Describe a real purchase requirement</h2><p>Borderless reviews each request, then manually matches it with verified exporters. Your request is not published until review is complete.</p></div>
+          <form class="phase-rfq-form" data-rfq-creation-form>
+            <label>Buyer company<select name="buyerBusinessId" required aria-label="Verified buyer business"><option value="">Loading verified buyers...</option></select></label>
+            <label>Product<input name="title" required aria-label="Product" placeholder="Product or commodity" /></label>
+            <label>Grade<input name="grade" aria-label="Grade" placeholder="Grade / specification" /></label>
+            <label>Volume (MT)<input name="qty" required type="number" min="0.01" step="0.01" aria-label="Volume in metric tons" placeholder="e.g. 40" /></label>
+            <label>Origin country<input name="origin" required aria-label="Origin country" placeholder="Country of origin" /></label>
+            <label>Destination country<input name="destination" required aria-label="Destination country" placeholder="Destination country" /></label>
+            <label>Destination port<input name="destinationPort" aria-label="Destination port" placeholder="Port / delivery point" /></label>
+            <label>Packaging<input name="packaging" aria-label="Packaging" placeholder="e.g. 50 kg bags" /></label>
+            <label>Incoterm<select name="incoterm" aria-label="Preferred Incoterm"><option value="FOB">FOB</option><option value="CFR">CFR</option><option value="CIF">CIF</option><option value="FCA">FCA</option><option value="EXW">EXW</option></select></label>
+            <label>Target price / MT<input name="targetPrice" required type="number" min="0.01" step="0.01" aria-label="Target price per metric ton" placeholder="Price / MT" /></label>
+            <label>Currency<select name="currency" aria-label="Price currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="AED">AED</option><option value="NGN">NGN</option></select></label>
+            <label>Delivery window<input name="deliveryWindow" aria-label="Delivery window" placeholder="e.g. 1–15 March" /></label>
+            <label class="phase-rfq-wide">Quality and commercial requirements<textarea name="description" placeholder="Purity, moisture, test reports, inspection, or contract requirements" aria-label="Quality and commercial requirements"></textarea></label>
+            <button class="phase-button phase-button-primary" type="submit">Send for review <span>↗</span></button>
+          </form>
+          <div class="phase-success" data-phase-success role="status" aria-live="polite"></div><div class="phase-error" data-phase-error role="alert"></div>
+        </section>
 
         <section class="v2-filters">
           <select id="rfqRoleFilter">
@@ -68,8 +83,8 @@
           </select>
           <select id="rfqStatusFilter">
             <option value="all">All statuses</option>
-            <option value="urgent">Urgent</option>
-            <option value="open">Open</option>
+            <option value="live">Accepting quotes</option>
+            <option value="quotes_in">Quotes received</option>
           </select>
           <select id="rfqSort">
             <option value="latest">Latest</option>
@@ -78,38 +93,12 @@
           </select>
         </section>
 
-        <section id="rfqBoard" class="v2-rfq-board">
-          <article class="v2-rfq-card" data-role="buyer" data-status="urgent" data-qty="40" data-order="1">
-            <div class="v2-rfq-top"><span class="v2-tag">Buyer RFQ</span><span>Urgent · 2 days left</span></div>
-            <h3>White sesame seed, 40 MT, FOB Lagos</h3>
-            <p>Need inspection certificate, moisture profile, and two shipment slots in August.</p>
-            <div class="v2-meta"><span>Destination: UAE</span><strong>40 MT</strong></div>
-          </article>
-
-          <article class="v2-rfq-card" data-role="exporter" data-status="open" data-qty="15" data-order="2">
-            <div class="v2-rfq-top"><span class="v2-tag v2-tag-soft">Exporter RFQ</span><span>Open · 5 days left</span></div>
-            <h3>Looking for reefer logistics partner for avocado</h3>
-            <p>Weekly cold-chain movement to Rotterdam, 15 MT average load, temperature compliance required.</p>
-            <div class="v2-meta"><span>Origin: Tanzania</span><strong>15 MT</strong></div>
-          </article>
-
-          <article class="v2-rfq-card" data-role="buyer" data-status="open" data-qty="25" data-order="3">
-            <div class="v2-rfq-top"><span class="v2-tag">Buyer RFQ</span><span>Open · 4 days left</span></div>
-            <h3>Raw cashew kernel W240, 25 MT CIF Jeddah</h3>
-            <p>Buyer requests lab test, broken ratio details, and sample timeline before final quote.</p>
-            <div class="v2-meta"><span>Destination: Saudi Arabia</span><strong>25 MT</strong></div>
-          </article>
-
-          <article class="v2-rfq-card" data-role="buyer" data-status="urgent" data-qty="60" data-order="4">
-            <div class="v2-rfq-top"><span class="v2-tag">Buyer RFQ</span><span>Urgent · 24h left</span></div>
-            <h3>Yellow maize feed grade, 60 MT, CFR Mombasa</h3>
-            <p>Immediate supplier confirmation required with SGS report and packing details.</p>
-            <div class="v2-meta"><span>Destination: Kenya</span><strong>60 MT</strong></div>
-          </article>
-        </section>
+        <p id="rfqActionMessage" class="phase-success" role="status" aria-live="polite"></p>
+        <section id="rfqBoard" class="v2-rfq-board" aria-live="polite"><div class="phase-empty">Loading reviewed trade requests...</div></section>
     </main>
 
     <script src="theme.js"></script>
+    <script src="phase1.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
